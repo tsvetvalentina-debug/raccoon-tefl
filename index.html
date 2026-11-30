@@ -87,7 +87,7 @@ input:focus,select:focus{outline:2px solid var(--ac);outline-offset:1px}
 .paw{opacity:0;animation:rpw 3.6s infinite;color:var(--ink);transition:color .2s}
 @keyframes rpw{8%,55%{opacity:1}75%,100%{opacity:0}}
 .stamp{transform-box:fill-box;transform-origin:center;opacity:0;animation:rst 3.6s infinite}
-@keyframes rst{0%,56%{opacity:0;transform:scale(1.9) rotate(-30deg)}62%{opacity:1;transform:scale(.92) rotate(-14deg)}66%,88%{opacity:1;transform:scale(1) rotate(-14deg)}96%,100%{opacity:0;transform:scale(1) rotate(-14deg)}}
+@keyframes rst{0%,56%{opacity:0;transform:scale(1.25) rotate(-30deg)}62%{opacity:1;transform:scale(.92) rotate(-14deg)}66%,88%{opacity:1;transform:scale(1) rotate(-14deg)}96%,100%{opacity:0;transform:scale(1) rotate(-14deg)}}
 .cert{transform-box:fill-box;transform-origin:center bottom;animation:rth 3.6s infinite}
 @keyframes rth{0%,60%,70%,100%{transform:none}62%{transform:scaleY(.94)}65%{transform:scaleY(1.02)}}
 .num{opacity:0;transition:opacity .2s}
@@ -100,8 +100,10 @@ svg.paused.s7 .stamp{opacity:1}
 .hit{cursor:pointer;outline:none}
 .hit:focus-visible .paw,.hit:hover .paw{color:var(--ac)}
 .hit:focus-visible circle{stroke:var(--ac);stroke-width:1.5;stroke-dasharray:2 2}
-.rhint{position:absolute;top:44px;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;font-size:19px;transition:opacity .25s}
-#rte.paused~.rhint,.rhint.hide{opacity:0;pointer-events:none}
+.rhint{position:absolute;top:18px;left:28px;z-index:3;white-space:nowrap;font-size:19px;transition:opacity .25s}
+.rhint::after{left:var(--tl,50%)}
+.bline.rline{z-index:2;transition:opacity .25s;animation:none}
+#rte.paused~.rhint,.rhint.hide,#rte.paused~.rline{opacity:0;pointer-events:none}
 /* phone route: readable vertical list instead of tiny paws */
 .msteps{display:none;list-style:none;margin:0;padding:6px 16px 18px;background-color:var(--pane);background-image:radial-gradient(#c4c4c0 .8px,transparent .8px);background-size:6px 6px}
 .msteps li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed #c4c4c0}
@@ -203,9 +205,9 @@ footer{max-width:1280px;margin:0 auto;padding:24px 32px 40px;font-family:'JetBra
 <div class="p" id="rpane" style="min-height:0;align-items:center;padding:130px 28px 14px;overflow:visible"><svg id="rte" viewBox="0 0 540 96" style="width:100%;display:block;overflow:visible" role="group">
 <path d="M20 74 C70 74 70 50 120 52 S200 78 250 60 S330 40 380 52 S440 62 470 50" fill="none" stroke="#c4c4c0" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>
 <g id="paws"></g>
-<g class="cert"><rect x="466" y="10" width="56" height="74" fill="#fff" stroke="var(--ink)" stroke-width="2"/><text x="494" y="24" text-anchor="middle" font-family="JetBrains Mono" font-size="7" fill="var(--ink)">CERTIFICATE</text><path d="M475 34 h38 M475 43 h38 M475 52 h24" stroke="var(--ink)" stroke-width="1.6"/></g>
-<g class="stamp"><circle cx="498" cy="68" r="16" fill="none" stroke="var(--ac)" stroke-width="2.5"/><circle cx="498" cy="68" r="12.5" fill="none" stroke="var(--ac)" stroke-width="1"/><text x="498" y="70.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="500" font-size="7" fill="var(--ac)">PASSED</text></g>
-</svg><div class="say rhint" data-i="rhint"></div></div>
+<g class="cert"><rect x="466" y="10" width="56" height="74" fill="#fff" stroke="var(--ink)" stroke-width="2"/><text x="494" y="24" text-anchor="middle" font-family="JetBrains Mono" font-size="7" fill="var(--ink)">CERTIFICATE</text><path d="M475 34 h38 M475 43 h38 M475 52 h12" stroke="var(--ink)" stroke-width="1.6"/></g>
+<g class="stamp"><circle cx="502" cy="64" r="12" fill="none" stroke="var(--ac)" stroke-width="2"/><circle cx="502" cy="64" r="9.5" fill="none" stroke="var(--ac)" stroke-width=".8"/><text x="502" y="65.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="4.2" fill="var(--ac)">PASSED</text></g>
+</svg><div class="say rhint" data-i="rhint"></div><div class="bline rline" aria-hidden="true"></div></div>
 </section>
 
 <section class="c span3" id="faq">
@@ -307,7 +309,11 @@ function pawCeil(){const st=rte.getBoundingClientRect().top;return Math.min(...[
 /* lift the route as high as possible while leaving exactly enough room for the tallest step bubble */
 function layRoute(){if(!pane.offsetParent)return;const top=pawCeil();let H=0;
 T[L].steps.forEach(s=>{const b=document.createElement('div');b.className='bub';b.style.visibility='hidden';b.innerHTML=`<button>×</button><h4>${s[0]}!</h4><div>${s[1]}</div>`;pane.append(b);H=Math.max(H,b.offsetHeight);b.remove();});
-const hint=pane.querySelector('.rhint'),pad=Math.round(Math.max(12+H+26-top,14+hint.offsetHeight+22-top));pane.style.paddingTop=pad+'px';hint.style.top=Math.round(pad+top-hint.offsetHeight-22)+'px';}
+const hint=pane.querySelector('.rhint'),pad=Math.round(Math.max(12+H+26-top,18+hint.offsetHeight+60-top));pane.style.paddingTop=pad+'px';
+/* hint sits top left; its tail and a dashed line point down to the first paw */
+const pr=pane.getBoundingClientRect(),c=pg.querySelector('circle').getBoundingClientRect(),cx=c.left+c.width/2-pr.left,hl=Math.max(12,Math.round(cx-40));
+hint.style.left=hl+'px';hint.style.setProperty('--tl',Math.round(cx-hl)+'px');
+const rl=pane.querySelector('.rline'),lt=18+hint.offsetHeight+14;rl.style.left=cx+'px';rl.style.top=lt+'px';rl.style.height=Math.max(0,Math.round(c.top-pr.top-6-lt))+'px';}
 let lrT;addEventListener('resize',()=>{clearTimeout(lrT);lrT=setTimeout(()=>{closeStep();layRoute()},120)});
 if(document.fonts)document.fonts.ready.then(()=>layRoute());
 pane.addEventListener('click',closeStep);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeStep()});
