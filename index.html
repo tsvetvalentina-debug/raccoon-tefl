@@ -42,8 +42,8 @@ section{scroll-margin-top:84px}
 .say::after{content:"";position:absolute;left:50%;bottom:-11px;width:14px;height:14px;background:#fff;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
 /* guide + form */
 .guide{grid-row:span 2}
-.guide .p{flex:0 0 auto;flex-direction:column;gap:10px;padding:18px 16px 14px;min-height:0}
-.guide .b{flex:1;display:flex;flex-direction:column;justify-content:center;background-color:var(--pane);background-image:radial-gradient(#c4c4c0 .8px,transparent .8px);background-size:6px 6px}
+.guide .p{flex:1 1 auto;flex-direction:column;justify-content:center;gap:10px;padding:18px 16px 14px;min-height:0}
+.guide .b{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;background-color:var(--pane);background-image:radial-gradient(#c4c4c0 .8px,transparent .8px);background-size:6px 6px}
 /* hero */
 .hero .b{padding:28px 28px 30px;display:flex;flex-direction:column;justify-content:center;flex:1}
 h1{font-size:50px;line-height:1.2;letter-spacing:-.02em;font-weight:600;margin:6px 0 16px}
@@ -200,7 +200,7 @@ footer{max-width:1280px;margin:0 auto;padding:24px 32px 40px;font-family:'JetBra
 <section class="c span3" id="route">
 <div class="t mono"><span data-i="routeTag"></span></div>
 <ol class="msteps" id="msteps"></ol>
-<div class="p" id="rpane" style="min-height:0;align-items:center;padding:176px 28px 10px;overflow:visible"><svg id="rte" viewBox="0 0 540 96" style="width:100%;display:block;overflow:visible" role="group">
+<div class="p" id="rpane" style="min-height:0;align-items:center;padding:130px 28px 14px;overflow:visible"><svg id="rte" viewBox="0 0 540 96" style="width:100%;display:block;overflow:visible" role="group">
 <path d="M20 74 C70 74 70 50 120 52 S200 78 250 60 S330 40 380 52 S440 62 470 50" fill="none" stroke="#c4c4c0" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>
 <g id="paws"></g>
 <g class="cert"><rect x="466" y="10" width="56" height="74" fill="#fff" stroke="var(--ink)" stroke-width="2"/><text x="494" y="24" text-anchor="middle" font-family="JetBrains Mono" font-size="7" fill="var(--ink)">CERTIFICATE</text><path d="M475 34 h38 M475 43 h38 M475 52 h24" stroke="var(--ink)" stroke-width="1.6"/></g>
@@ -297,10 +297,19 @@ function closeStep(){if(bub){bub.remove();bub=null}if(bline){bline.remove();blin
 function openStep(i,u){closeStep();const s=T[L].steps[i];rte.classList.add('paused');if(i===PTS.length-1)rte.classList.add('s7');u.classList.add('act');
 const pr=pane.getBoundingClientRect(),ur=u.getBoundingClientRect(),sr=rte.getBoundingClientRect();const cx=ur.left+ur.width/2-pr.left,pawTop=ur.top-pr.top,svgTop=sr.top-pr.top;
 bub=document.createElement('div');bub.className='bub';bub.setAttribute('role','dialog');bub.innerHTML=`<button aria-label="${T[L].close}">×</button><h4>${s[0]}!</h4><div>${s[1]}</div>`;pane.append(bub);
-/* the bubble sits in the free space above the route, so it never covers paws or the certificate */
-const w=310,left=Math.max(8,Math.min(pr.width-w-8,cx-w/2)),bTop=Math.max(8,svgTop-bub.offsetHeight-18);bub.style.left=left+'px';bub.style.setProperty('--tx',(cx-left)+'px');bub.style.top=bTop+'px';
+/* the bubble sits just above the highest paw and to the left of the certificate, so it never covers paws or the certificate */
+const ceil=pawCeil()+svgTop,certL=document.querySelector('#rte .cert').getBoundingClientRect().left-pr.left;
+const w=310,left=Math.max(8,Math.min(pr.width-w-8,certL-w-12,cx-w/2)),bTop=Math.max(8,ceil-bub.offsetHeight-26);bub.style.left=left+'px';bub.style.setProperty('--tx',Math.max(22,Math.min(w-22,cx-left))+'px');bub.style.top=bTop+'px';
 const lineTop=bTop+bub.offsetHeight+16,lineH=pawTop-lineTop-6;if(lineH>4){bline=document.createElement('div');bline.className='bline';bline.style.left=cx+'px';bline.style.top=lineTop+'px';bline.style.height=lineH+'px';pane.append(bline);}
 bub.querySelector('button').onclick=e=>{e.stopPropagation();closeStep()};bub.onclick=e=>e.stopPropagation();}
+/* top of the highest paw, measured from the top of the route drawing */
+function pawCeil(){const st=rte.getBoundingClientRect().top;return Math.min(...[...pg.querySelectorAll('circle')].map(c=>c.getBoundingClientRect().top))-st;}
+/* lift the route as high as possible while leaving exactly enough room for the tallest step bubble */
+function layRoute(){if(!pane.offsetParent)return;const top=pawCeil();let H=0;
+T[L].steps.forEach(s=>{const b=document.createElement('div');b.className='bub';b.style.visibility='hidden';b.innerHTML=`<button>×</button><h4>${s[0]}!</h4><div>${s[1]}</div>`;pane.append(b);H=Math.max(H,b.offsetHeight);b.remove();});
+const hint=pane.querySelector('.rhint'),pad=Math.round(Math.max(12+H+26-top,14+hint.offsetHeight+22-top));pane.style.paddingTop=pad+'px';hint.style.top=Math.round(pad+top-hint.offsetHeight-22)+'px';}
+let lrT;addEventListener('resize',()=>{clearTimeout(lrT);lrT=setTimeout(()=>{closeStep();layRoute()},120)});
+if(document.fonts)document.fonts.ready.then(()=>layRoute());
 pane.addEventListener('click',closeStep);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeStep()});
 
 /* faq */
@@ -319,7 +328,7 @@ document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t[el.dataset.i]
 document.querySelectorAll('[data-h]').forEach(el=>el.innerHTML=t[el.dataset.h]);
 tg.setAttribute('aria-label',t.toggle);rte.setAttribute('aria-label',t.routeAria);
 pg.querySelectorAll('.hit').forEach((g,i)=>g.setAttribute('aria-label',`${t.step} ${i+1}: ${t.steps[i][0]}`));
-closeStep();buildFaq();buildMobileSteps();
+closeStep();buildFaq();buildMobileSteps();layRoute();
 document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
 try{localStorage.setItem('raccoonTeflLang',l)}catch(e){}}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
