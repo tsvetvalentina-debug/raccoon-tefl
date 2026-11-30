@@ -154,7 +154,8 @@ svg.paused.s7 .stamp{opacity:1}
 .qs::-webkit-scrollbar{width:6px}.qs::-webkit-scrollbar-thumb{background:var(--ink)}
 .q{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:15px 0;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
 .q span{font-family:'JetBrains Mono',monospace;transition:transform .3s}
-.q.on{font-weight:600}.q.on span{transform:rotate(45deg);color:var(--ac)}
+.q.on{font-weight:600}
+.q mark{background:var(--ac);color:var(--ink);font-weight:600;padding:2px 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.q.on span{transform:rotate(45deg);color:var(--ac)}
 .faq .p{border-left:1px solid var(--line);min-height:460px;flex-direction:column;justify-content:flex-end;padding-bottom:0}
 .boxr{overflow:visible;display:block}
 .boxr .hd{transition:transform .55s cubic-bezier(.34,1.5,.64,1);transform:translateY(60px)}
@@ -377,7 +378,7 @@ pane.addEventListener('click',closeStep);document.addEventListener('keydown',e=>
 /* faq */
 const qs=document.getElementById('qs'),ans=document.getElementById('ans'),boxr=document.getElementById('boxr');
 function buildFaq(){qs.innerHTML='';boxr.classList.remove('up');ans.innerHTML=`<h4>${T[L].ansH}</h4><div>${T[L].ansP}</div>`;
-T[L].faq.forEach(([q,a],i)=>{const b=document.createElement('button');b.className='q';b.innerHTML=`${q}<span>+</span>`;b.onclick=()=>{qs.querySelectorAll('.q').forEach(x=>x.classList.toggle('on',x===b));boxr.classList.remove('up');void boxr.offsetWidth;boxr.classList.add('up');ans.classList.remove('pop');void ans.offsetWidth;ans.classList.add('pop');ans.innerHTML=`<h4>${T[L].wow[i%T[L].wow.length]}</h4><div>${a}</div>`;if(window.matchMedia('(max-width:900px)').matches)document.getElementById('fpane').scrollIntoView({behavior:'smooth',block:'nearest'});};qs.append(b);});}
+T[L].faq.forEach(([q,a],i)=>{const b=document.createElement('button');b.className='q';b.innerHTML=`${i===0?`<mark>${q}</mark>`:q}<span>+</span>`;b.onclick=()=>{qs.querySelectorAll('.q').forEach(x=>x.classList.toggle('on',x===b));boxr.classList.remove('up');void boxr.offsetWidth;boxr.classList.add('up');ans.classList.remove('pop');void ans.offsetWidth;ans.classList.add('pop');ans.innerHTML=`<h4>${T[L].wow[i%T[L].wow.length]}</h4><div>${a}</div>`;if(window.matchMedia('(max-width:900px)').matches)document.getElementById('fpane').scrollIntoView({behavior:'smooth',block:'nearest'});};qs.append(b);});}
 
 /* language */
 /* phone version of the route: every step visible as a list */
