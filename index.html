@@ -316,11 +316,11 @@ wow:['Хороший вопрос!','Без проблем!','Всё прост�
 Object.assign(T.en,{calcTag:'how much with the raccoon?',calc1:'1. Pick a course',calc2:'2. Who takes it?',segRac:'The raccoon does it',segSelf:'I study myself',othPrice:'Course price, USD',othHours:'Course hours',
 kNames:{l3:'Online Level 3 TEFL Certificate (120 hrs)',l5:'Online Level 5 TEFL Diploma (168 hrs)',c5:'Combined Level 5 TEFL Diploma (168 hrs + classroom)',oth:'Another course'},kRec:'raccoon recommends',kYour:'your price',
 kBill:"the raccoon's bill",kCourse:'Course',kCourseTTA:'Course (The TEFL Academy)',kFee:'Buying and passing it for you',kTotal:'Total',kEnter:'Enter the course price',
-kNote:d=>`Course prices from theteflacademy.com as of ${d}. They change with sales.`,kNoteOth:'Course price as you entered it.',kCta:'Ask the raccoon about it',kLoc:'en-US'});
+kNote:d=>`Based on theteflacademy.com prices as of ${d}. They change with sales.`,kNoteOth:'Based on the course price you entered.',kCta:'Ask the raccoon about it',kLoc:'en-US'});
 Object.assign(T.ru,{calcTag:'сколько стоит с енотом?',calc1:'1. Выберите курс',calc2:'2. Кто проходит?',segRac:'Енот всё сделает',segSelf:'Учусь сам(а)',othPrice:'Цена курса, USD',othHours:'Часов в курсе',
 kNames:{l3:'Online Level 3 TEFL Certificate (120 ч)',l5:'Online Level 5 TEFL Diploma (168 ч)',c5:'Combined Level 5 TEFL Diploma (168 ч + занятия в классе)',oth:'Другой курс'},kRec:'енот советует',kYour:'ваша цена',
 kBill:'счёт от енота',kCourse:'Курс',kCourseTTA:'Курс (The TEFL Academy)',kFee:'Покупка и прохождение за вас',kTotal:'Итого',kEnter:'Введите цену курса',
-kNote:d=>`Цены курсов с сайта theteflacademy.com на ${d} — меняются во время распродаж.`,kNoteOth:'Цена курса — как вы указали.',kCta:'Спросить енота',kLoc:'ru-RU'});
+kNote:d=>`По ценам theteflacademy.com на ${d} — они меняются во время распродаж.`,kNoteOth:'По цене курса, которую вы указали.',kCta:'Спросить енота',kLoc:'ru-RU'});
 let L='en';
 
 /* eyes follow */
@@ -383,14 +383,14 @@ function buildMobileSteps(){const ol=document.getElementById('msteps');ol.innerH
 T[L].steps.forEach(([h,p],i)=>{const li=document.createElement('li');const last=i===T[L].steps.length-1;
 li.innerHTML=`<span class="mp" aria-hidden="true"><svg viewBox="-8 -9 16 18">${last?'<path d="M-5 0 l3.5 3.5 L5 -4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>':'<use href="#rp"/>'}</svg></span><div><h4>${h}!</h4><p>${p}</p></div>`;ol.append(li);});}
 const mq=window.matchMedia('(max-width:900px)');
-/* price calculator: raccoon total = course + 25% + fee for the course length; the 25% is shown inside "buying and passing it for you" */
+/* price calculator: course price shown = The TEFL Academy price + 25%; the raccoon adds a flat fee for the course length */
 const KFEE={l3:100,l5:150,c5:250},OFEE={120:100,150:150,250:250};
 let PR={l3:198,l5:258,c5:378,updated:'2026-11-30'},kSel='l5',kWho='rac',oH=150;
 const kchips=document.getElementById('kchips'),koth=document.getElementById('koth'),othP=document.getElementById('othP'),kbill=document.getElementById('kbill');
 const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
 function buildCalc(){const t=T[L];kchips.innerHTML='';
 ['l3','l5','c5','oth'].forEach(k=>{const b=document.createElement('button');b.type='button';b.className='kchip';b.dataset.k=k;b.setAttribute('role','radio');
-b.innerHTML=`<span class="kn">${t.kNames[k]}${k==='l5'?`<span class="krec">${t.kRec}</span>`:''}</span><small>${k==='oth'?t.kYour:usd(PR[k])}</small>`;
+b.innerHTML=`<span class="kn">${t.kNames[k]}${k==='l5'?`<span class="krec">${t.kRec}</span>`:''}</span><small>${k==='oth'?t.kYour:usd(PR[k]*1.25)}</small>`;
 b.onclick=()=>{kSel=k;renderCalc();if(k==='oth')othP.focus({preventScroll:true});};kchips.append(b);});renderCalc();}
 function renderCalc(){const t=T[L];
 kchips.querySelectorAll('.kchip').forEach(b=>{const on=b.dataset.k===kSel;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
@@ -399,9 +399,9 @@ document.querySelectorAll('#othH button').forEach(b=>b.classList.toggle('on',+b.
 document.querySelectorAll('#kwho button').forEach(b=>b.classList.toggle('on',b.dataset.v===kWho));
 const oth=kSel==='oth',p=oth?parseFloat(othP.value):PR[kSel],ok=p>0&&isFinite(p),fee=oth?OFEE[oH]:KFEE[kSel];
 const name=oth?`${t.kNames.oth} · ${oH} h`:t.kNames[kSel].replace(/ \(.*/,'');
-const total=kWho==='rac'?Math.round(p*1.25+fee):Math.round(p),extra=total-Math.round(p);
+const cp=Math.round(p*1.25),extra=kWho==='rac'?fee:0,total=cp+extra;
 const d=new Date((PR.updated||'2026-11-30')+'T12:00:00').toLocaleDateString(t.kLoc,{day:'numeric',month:'short',year:'numeric'});
-kbill.innerHTML=`<div class="khd">${t.kBill} · ${name}</div>`+(ok?`<div class="kline"><span>${oth?t.kCourse:t.kCourseTTA}</span><span>${usd(p)}</span></div>`+(kWho==='rac'?`<div class="kline"><span>${t.kFee}</span><span>${usd(extra)}</span></div>`:'')+
+kbill.innerHTML=`<div class="khd">${t.kBill} · ${name}</div>`+(ok?`<div class="kline"><span>${t.kCourse}</span><span>${usd(cp)}</span></div>`+(kWho==='rac'?`<div class="kline"><span>${t.kFee}</span><span>${usd(extra)}</span></div>`:'')+
 `<div class="ktot"><span>${t.kTotal}</span><b>${usd(total)}</b></div>`:`<div class="kline"><span>${t.kEnter}</span><span>—</span></div><div class="ktot"><span>${t.kTotal}</span><b>$—</b></div>`)+
 `<div class="knote">${oth?t.kNoteOth:t.kNote(d)}</div><a class="btn or" href="#form" id="kcta">${t.kCta} →</a>`;
 document.getElementById('kcta').onclick=()=>{const s=document.getElementById('plan');if(s){s.value=kWho==='rac'?'raccoon':'self';s.dispatchEvent(new Event('change'));}};}
