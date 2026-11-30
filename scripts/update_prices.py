@@ -1,4 +1,4 @@
-"""Read the current USD prices of three The TEFL Academy online courses
+"""Read the current USD prices of two The TEFL Academy online courses
 from the structured data (JSON-LD) on their public course page and save
 them to prices.json for the calculator. Standard library only.
 Keeps the old file untouched if anything looks wrong."""
@@ -8,7 +8,6 @@ URL = "https://www.theteflacademy.com/us/tefl-courses/"
 WANT = {  # key in prices.json -> start of the course name on their site
     "l3": "Online Level 3 TEFL Certificate",
     "l5": "Online Level 5 TEFL Diploma",
-    "c5": "Combined Level 5 TEFL Diploma",
 }
 OUT = pathlib.Path(__file__).resolve().parent.parent / "prices.json"
 
