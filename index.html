@@ -91,6 +91,34 @@ input:focus,select:focus{outline:2px solid var(--ac);outline-offset:1px}
 .cert{transform-box:fill-box;transform-origin:center bottom;animation:rth 3.6s infinite}
 @keyframes rth{0%,60%,70%,100%{transform:none}62%{transform:scaleY(.94)}65%{transform:scaleY(1.02)}}
 .num{opacity:0;transition:opacity .2s}
+/* price calculator */
+.kc{display:grid;grid-template-columns:1.1fr 1fr;flex:1}
+.kl{display:flex;flex-direction:column;gap:10px;padding:22px 24px;border-right:1px solid var(--line)}
+.klab{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin:0}
+.kchips{display:flex;flex-direction:column;gap:10px}
+.kchip{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid var(--ink);background:#fff;padding:11px 14px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;text-align:left;min-height:48px;transition:transform .15s,box-shadow .15s,background .15s}
+.kchip:hover{transform:translate(-1px,-1px);box-shadow:2px 2px 0 var(--ink)}
+.kchip.on{background:var(--ac);box-shadow:3px 3px 0 var(--ink)}
+.kchip small{font-family:'JetBrains Mono',monospace;font-size:11px;white-space:nowrap}
+.kchip .kn{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.krec{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;background:var(--ink);color:#fff;padding:2px 6px;letter-spacing:.04em}
+.koth{display:none;grid-template-columns:1fr auto;gap:14px;align-items:end;border:1.5px dashed var(--ink);padding:12px 14px;background:var(--pane)}
+.koth.on{display:grid}
+.kcur{position:relative;display:block}.kcur::before{content:"$";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px}
+.kcur input{width:100%;padding-left:24px}
+.kseg{display:flex;border:1.5px solid var(--ink);width:max-content;max-width:100%;background:#fff}
+.kseg button{border:none;background:none;padding:9px 14px;min-height:40px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
+.kseg button+button{border-left:1.5px solid var(--ink)}
+.kseg button.on{background:var(--ink);color:#fff}
+.kr{padding:44px 24px 24px}
+.kpaper{position:relative;background:#fff;border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);width:100%;max-width:340px;padding:18px 20px 16px;font-family:'JetBrains Mono',monospace;font-size:13px}
+.kpeek{position:absolute;right:-30px;top:-56px}
+.khd{font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;padding-right:44px}
+.kline{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed #c4c4c0}
+.ktot{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;font-family:Onest,sans-serif;font-weight:600;font-size:15px}
+.ktot b{font-size:34px;background:var(--ac);padding:0 6px;line-height:1.15}
+.knote{font-size:10.5px;color:#5f5e5a;margin-top:10px;line-height:1.5}
+.kpaper .btn{margin-top:12px;width:100%;justify-content:center}
 svg.paused .paw{animation:none;opacity:1}
 svg.paused .num{opacity:1}
 svg.paused .cert{animation:none}
@@ -136,7 +164,7 @@ svg.paused.s7 .stamp{opacity:1}
 .ans.pop{animation:pop .35s cubic-bezier(.34,1.6,.64,1)}
 footer{max-width:1280px;margin:0 auto;padding:24px 32px 40px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#5f5e5a;border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){.paw,.stamp,.cert,.zz,.breathe,.read,.page,.tassel{animation:none}.paw,.zz{opacity:1}}
-@media (max-width:900px){.wrap{grid-template-columns:1fr;padding:20px 16px 40px}.span2,.span3{grid-column:auto}.guide{grid-row:auto}.faq,.who{grid-template-columns:1fr}.faq{height:auto}.qs{max-height:360px}#optYou{border-left:none;border-top:1px solid var(--line)}.nav{padding:0 16px}h1{font-size:clamp(28px,8vw,34px);overflow-wrap:break-word;hyphens:auto}.hero .b{padding:22px 18px 24px}#rpane{display:none}.msteps{display:block}.faq .p{border-left:none;border-top:1px solid var(--line)}}
+@media (max-width:900px){.wrap{grid-template-columns:1fr;padding:20px 16px 40px}.span2,.span3{grid-column:auto}.guide{grid-row:auto}.faq,.who{grid-template-columns:1fr}.faq{height:auto}.qs{max-height:360px}#optYou{border-left:none;border-top:1px solid var(--line)}.nav{padding:0 16px}h1{font-size:clamp(28px,8vw,34px);overflow-wrap:break-word;hyphens:auto}.hero .b{padding:22px 18px 24px}#rpane{display:none}.msteps{display:block}.kc{grid-template-columns:1fr}.kl{border-right:none;border-bottom:1px solid var(--line);padding:18px 16px}.kr{padding:62px 16px 20px}.kpeek{right:-6px}.koth{grid-template-columns:1fr}.faq .p{border-left:none;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -164,7 +192,7 @@ footer{max-width:1280px;margin:0 auto;padding:24px 32px 40px;font-family:'JetBra
 <div class="t mono"><span data-i="askTag"></span></div>
 <div class="p">
 <div class="say" data-i="psst"></div>
-<svg id="eyes" viewBox="0 0 120 100" width="210" aria-hidden="true"><use href="#r0"/><circle cx="45" cy="52" r="6.5" fill="#fff"/><circle class="pp" cx="45" cy="52" r="3" fill="var(--ink)"/><circle cx="75" cy="52" r="6.5" fill="#fff"/><circle class="pp" cx="75" cy="52" r="3" fill="var(--ink)"/></svg>
+<svg id="eyes" viewBox="0 0 120 100" width="270" aria-hidden="true"><use href="#r0"/><circle cx="45" cy="52" r="6.5" fill="#fff"/><circle class="pp" cx="45" cy="52" r="3" fill="var(--ink)"/><circle cx="75" cy="52" r="6.5" fill="#fff"/><circle class="pp" cx="75" cy="52" r="3" fill="var(--ink)"/></svg>
 </div>
 <div class="b">
 <form id="lead">
@@ -183,7 +211,7 @@ footer{max-width:1280px;margin:0 auto;padding:24px 32px 40px;font-family:'JetBra
 <div class="who">
 <button class="opt" id="optYou">
 <div class="b"><h3><span data-i="youH"></span> <span class="tag" data-i="selected"></span></h3><div style="font-size:14px" data-i="youP"></div></div>
-<div class="p"><svg viewBox="0 0 120 100" width="150" style="overflow:visible" aria-hidden="true"><g class="breathe"><use href="#r0"/><path d="M38 53 Q45 58 52 53" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M68 53 Q75 58 82 53" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+<div class="p"><svg viewBox="0 0 120 100" width="158" style="overflow:visible" aria-hidden="true"><g class="breathe"><use href="#r0"/><path d="M38 53 Q45 58 52 53" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M68 53 Q75 58 82 53" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
 <g font-family="Bangers, cursive" fill="var(--ink)"><text class="zz" x="92" y="30" font-size="11">z</text><text class="zz" x="92" y="30" font-size="15" style="animation-delay:.9s">z</text><text class="zz" x="92" y="30" font-size="19" style="animation-delay:1.8s">Z</text></g></svg></div>
 </button>
 <button class="opt on" id="optRacBtn">
@@ -208,6 +236,23 @@ footer{max-width:1280px;margin:0 auto;padding:24px 32px 40px;font-family:'JetBra
 <g class="cert"><rect x="466" y="10" width="56" height="74" fill="#fff" stroke="var(--ink)" stroke-width="2"/><text x="494" y="24" text-anchor="middle" font-family="JetBrains Mono" font-size="7" fill="var(--ink)">CERTIFICATE</text><path d="M475 34 h38 M475 43 h38 M475 52 h12" stroke="var(--ink)" stroke-width="1.6"/></g>
 <g class="stamp"><circle cx="502" cy="64" r="12" fill="none" stroke="var(--ac)" stroke-width="2"/><circle cx="502" cy="64" r="9.5" fill="none" stroke="var(--ac)" stroke-width=".8"/><text x="502" y="65.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="4.2" fill="var(--ac)">PASSED</text></g>
 </svg><div class="say rhint" data-i="rhint"></div><div class="bline rline" aria-hidden="true"></div></div>
+</section>
+
+<section class="c span3" id="calc">
+<div class="t mono"><span data-i="calcTag"></span></div>
+<div class="kc">
+<div class="kl">
+<p class="klab" data-i="calc1"></p>
+<div class="kchips" id="kchips" role="radiogroup"></div>
+<div class="koth" id="koth">
+<label><span data-i="othPrice"></span><span class="kcur"><input id="othP" type="number" inputmode="decimal" min="0" step="1" placeholder="0"></span></label>
+<div><span style="display:block;margin:0 0 6px;font-size:12px;font-weight:500" data-i="othHours"></span><div class="kseg" id="othH" role="radiogroup"><button type="button" data-hr="120">120</button><button type="button" data-hr="150">150</button><button type="button" data-hr="250">250</button></div></div>
+</div>
+<p class="klab" style="margin-top:6px" data-i="calc2"></p>
+<div class="kseg" id="kwho" role="radiogroup"><button type="button" data-v="rac" data-i="segRac"></button><button type="button" data-v="self" data-i="segSelf"></button></div>
+</div>
+<div class="p kr"><div class="kpaper" aria-live="polite"><svg class="kpeek" viewBox="0 0 120 100" width="92" aria-hidden="true"><use href="#r0"/><use href="#re"/></svg><div id="kbill"></div></div></div>
+</div>
 </section>
 
 <section class="c span3" id="faq">
@@ -267,6 +312,15 @@ faq:[
 ['Электронный или бумажный?','Сначала приходит электронный. Бумажную копию можно отправить в любую страну.'],
 ['У сертификата есть срок действия?','Нет. Сертификат TEFL действует бессрочно.']],
 wow:['Хороший вопрос!','Без проблем!','Всё просто!','Легко!','Смотрите!','О, интересно!','Слушайте!','Отличный вопрос!','Конечно!','Ага!','Проще простого!','Хорошая новость!']}};
+/* price calculator texts */
+Object.assign(T.en,{calcTag:'how much with the raccoon?',calc1:'1. Pick a course',calc2:'2. Who takes it?',segRac:'The raccoon does it',segSelf:'I study myself',othPrice:'Course price, USD',othHours:'Course hours',
+kNames:{l3:'Online Level 3 TEFL Certificate (120 hrs)',l5:'Online Level 5 TEFL Diploma (168 hrs)',c5:'Combined Level 5 TEFL Diploma (168 hrs + classroom)',oth:'Another course'},kRec:'raccoon recommends',kYour:'your price',
+kBill:"the raccoon's bill",kCourse:'Course',kCourseTTA:'Course (The TEFL Academy)',kFee:'Buying and passing it for you',kTotal:'Total',kEnter:'Enter the course price',
+kNote:d=>`Course prices from theteflacademy.com as of ${d}. They change with sales.`,kNoteOth:'Course price as you entered it.',kCta:'Ask the raccoon about it',kLoc:'en-US'});
+Object.assign(T.ru,{calcTag:'сколько стоит с енотом?',calc1:'1. Выберите курс',calc2:'2. Кто проходит?',segRac:'Енот всё сделает',segSelf:'Учусь сам(а)',othPrice:'Цена курса, USD',othHours:'Часов в курсе',
+kNames:{l3:'Online Level 3 TEFL Certificate (120 ч)',l5:'Online Level 5 TEFL Diploma (168 ч)',c5:'Combined Level 5 TEFL Diploma (168 ч + занятия в классе)',oth:'Другой курс'},kRec:'енот советует',kYour:'ваша цена',
+kBill:'счёт от енота',kCourse:'Курс',kCourseTTA:'Курс (The TEFL Academy)',kFee:'Покупка и прохождение за вас',kTotal:'Итого',kEnter:'Введите цену курса',
+kNote:d=>`Цены курсов с сайта theteflacademy.com на ${d} — меняются во время распродаж.`,kNoteOth:'Цена курса — как вы указали.',kCta:'Спросить енота',kLoc:'ru-RU'});
 let L='en';
 
 /* eyes follow */
@@ -329,12 +383,38 @@ function buildMobileSteps(){const ol=document.getElementById('msteps');ol.innerH
 T[L].steps.forEach(([h,p],i)=>{const li=document.createElement('li');const last=i===T[L].steps.length-1;
 li.innerHTML=`<span class="mp" aria-hidden="true"><svg viewBox="-8 -9 16 18">${last?'<path d="M-5 0 l3.5 3.5 L5 -4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>':'<use href="#rp"/>'}</svg></span><div><h4>${h}!</h4><p>${p}</p></div>`;ol.append(li);});}
 const mq=window.matchMedia('(max-width:900px)');
+/* price calculator: raccoon total = course + 25% + fee for the course length; the 25% is shown inside "buying and passing it for you" */
+const KFEE={l3:100,l5:150,c5:250},OFEE={120:100,150:150,250:250};
+let PR={l3:198,l5:258,c5:378,updated:'2026-11-30'},kSel='l5',kWho='rac',oH=150;
+const kchips=document.getElementById('kchips'),koth=document.getElementById('koth'),othP=document.getElementById('othP'),kbill=document.getElementById('kbill');
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+function buildCalc(){const t=T[L];kchips.innerHTML='';
+['l3','l5','c5','oth'].forEach(k=>{const b=document.createElement('button');b.type='button';b.className='kchip';b.dataset.k=k;b.setAttribute('role','radio');
+b.innerHTML=`<span class="kn">${t.kNames[k]}${k==='l5'?`<span class="krec">${t.kRec}</span>`:''}</span><small>${k==='oth'?t.kYour:usd(PR[k])}</small>`;
+b.onclick=()=>{kSel=k;renderCalc();if(k==='oth')othP.focus({preventScroll:true});};kchips.append(b);});renderCalc();}
+function renderCalc(){const t=T[L];
+kchips.querySelectorAll('.kchip').forEach(b=>{const on=b.dataset.k===kSel;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
+koth.classList.toggle('on',kSel==='oth');
+document.querySelectorAll('#othH button').forEach(b=>b.classList.toggle('on',+b.dataset.hr===oH));
+document.querySelectorAll('#kwho button').forEach(b=>b.classList.toggle('on',b.dataset.v===kWho));
+const oth=kSel==='oth',p=oth?parseFloat(othP.value):PR[kSel],ok=p>0&&isFinite(p),fee=oth?OFEE[oH]:KFEE[kSel];
+const name=oth?`${t.kNames.oth} · ${oH} h`:t.kNames[kSel].replace(/ \(.*/,'');
+const total=kWho==='rac'?Math.round(p*1.25+fee):Math.round(p),extra=total-Math.round(p);
+const d=new Date((PR.updated||'2026-11-30')+'T12:00:00').toLocaleDateString(t.kLoc,{day:'numeric',month:'short',year:'numeric'});
+kbill.innerHTML=`<div class="khd">${t.kBill} · ${name}</div>`+(ok?`<div class="kline"><span>${oth?t.kCourse:t.kCourseTTA}</span><span>${usd(p)}</span></div>`+(kWho==='rac'?`<div class="kline"><span>${t.kFee}</span><span>${usd(extra)}</span></div>`:'')+
+`<div class="ktot"><span>${t.kTotal}</span><b>${usd(total)}</b></div>`:`<div class="kline"><span>${t.kEnter}</span><span>—</span></div><div class="ktot"><span>${t.kTotal}</span><b>$—</b></div>`)+
+`<div class="knote">${oth?t.kNoteOth:t.kNote(d)}</div><a class="btn or" href="#form" id="kcta">${t.kCta} →</a>`;
+document.getElementById('kcta').onclick=()=>{const s=document.getElementById('plan');if(s){s.value=kWho==='rac'?'raccoon':'self';s.dispatchEvent(new Event('change'));}};}
+othP.addEventListener('input',renderCalc);
+document.querySelectorAll('#othH button').forEach(b=>b.onclick=()=>{oH=+b.dataset.hr;renderCalc();});
+document.querySelectorAll('#kwho button').forEach(b=>b.onclick=()=>{kWho=b.dataset.v;renderCalc();});
+fetch('prices.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.l3>0&&j.l5>0&&j.c5>0){PR=j;buildCalc();}}).catch(()=>{});
 function setLang(l){L=l;const t=T[l];document.documentElement.lang=l;document.title=t.title;
 document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t[el.dataset.i]);
 document.querySelectorAll('[data-h]').forEach(el=>el.innerHTML=t[el.dataset.h]);
 tg.setAttribute('aria-label',t.toggle);rte.setAttribute('aria-label',t.routeAria);
 pg.querySelectorAll('.hit').forEach((g,i)=>g.setAttribute('aria-label',`${t.step} ${i+1}: ${t.steps[i][0]}`));
-closeStep();buildFaq();buildMobileSteps();layRoute();
+closeStep();buildFaq();buildMobileSteps();layRoute();buildCalc();
 document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
 try{localStorage.setItem('raccoonTeflLang',l)}catch(e){}}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
