@@ -73,6 +73,8 @@ input:focus,select:focus{outline:2px solid var(--ac);outline-offset:1px}
 .opt:not(.on):hover{opacity:.75}
 .opt svg{transition:transform .4s cubic-bezier(.34,1.5,.64,1)}
 .opt.on svg{transform:scale(1.08)}
+/* only the chosen raccoon moves; the other one stays still */
+.opt:not(.on) .breathe,.opt:not(.on) .zz,.opt:not(.on) .read,.opt:not(.on) .page,.opt:not(.on) .tassel{animation:none}
 .zz{opacity:0;animation:zz 2.7s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes zz{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(18px,-34px) scale(1.2) rotate(12deg)}}
 .breathe{transform-box:fill-box;transform-origin:center bottom;animation:br 2.7s ease-in-out infinite}
