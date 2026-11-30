@@ -27,7 +27,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(250,250,248,.9);backdrop
 .lang button+button{border-left:1.5px solid var(--ink)}
 .lang button.on{background:var(--ac)}
 /* layout */
-.wrap{max-width:1280px;margin:0 auto;padding:28px 32px 60px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 32px 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
 .span2{grid-column:span 2}.span3{grid-column:span 3}
 section{scroll-margin-top:84px}
 /* cards */
@@ -110,7 +110,7 @@ input:focus,select:focus{outline:2px solid var(--ac);outline-offset:1px}
 .kseg button{border:none;background:none;padding:9px 14px;min-height:40px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
 .kseg button+button{border-left:1.5px solid var(--ink)}
 .kseg button.on{background:var(--ink);color:#fff}
-.kr{padding:44px 24px 24px}
+.kr{padding:44px 24px 16px}
 .kpaper{position:relative;background:#fff;border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);width:100%;max-width:340px;padding:18px 20px 16px;font-family:'JetBrains Mono',monospace;font-size:13px}
 .kpeek{position:absolute;right:-30px;top:-56px}
 .khd{font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;padding-right:44px}
@@ -141,7 +141,7 @@ svg.paused.s7 .stamp{opacity:1}
 .msteps li:last-child .mp{background:var(--ac)}
 .msteps h4{font-family:var(--comic);font-weight:400;font-size:21px;letter-spacing:.03em;line-height:1.1;margin:2px 0 3px}
 .msteps p{margin:0;font-size:14px;line-height:1.5}
-.bub{position:absolute;z-index:5;width:310px;background:#fff;border:2.5px solid var(--ink);border-radius:22px;padding:10px 16px 13px;box-shadow:4px 4px 0 var(--ink);font-size:14px;line-height:1.45;transform-origin:var(--tx) 100%;animation:pop .35s cubic-bezier(.34,1.6,.64,1)}
+.bub{position:absolute;z-index:5;width:350px;background:#fff;border:2.5px solid var(--ink);border-radius:22px;padding:10px 16px 13px;box-shadow:4px 4px 0 var(--ink);font-size:14px;line-height:1.45;transform-origin:var(--tx) 100%;animation:pop .35s cubic-bezier(.34,1.6,.64,1)}
 .bub::after{content:"";position:absolute;left:var(--tx);bottom:-15px;width:18px;height:18px;background:#fff;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translateX(-50%) rotate(45deg) skew(10deg,10deg)}
 .bub h4,.ans h4{font-family:var(--comic);font-weight:400;font-size:24px;letter-spacing:.04em;margin:0 0 4px;line-height:1.1}
 .bline{position:absolute;z-index:4;width:0;border-left:2px dashed var(--ac);transform:translateX(-1px);transform-origin:top;animation:grow .3s ease-out}
@@ -162,9 +162,9 @@ svg.paused.s7 .stamp{opacity:1}
 .ans{position:absolute;top:22px;left:22px;right:22px;background:#fff;border:2.5px solid var(--ink);border-radius:22px;padding:12px 16px 14px;box-shadow:4px 4px 0 var(--ink);font-size:14px;line-height:1.5;z-index:2}
 .ans::after{content:"";position:absolute;left:50%;bottom:-15px;width:18px;height:18px;background:#fff;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
 .ans.pop{animation:pop .35s cubic-bezier(.34,1.6,.64,1)}
-footer{max-width:1280px;margin:0 auto;padding:24px 32px 40px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#5f5e5a}
+footer{max-width:1280px;margin:0 auto;padding:4px 32px 28px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#5f5e5a}
 @media (prefers-reduced-motion:reduce){.paw,.stamp,.cert,.zz,.breathe,.read,.page,.tassel{animation:none}.paw,.zz{opacity:1}}
-@media (max-width:900px){.wrap{grid-template-columns:1fr;padding:20px 16px 40px}.span2,.span3{grid-column:auto}.guide{grid-row:auto}.faq,.who{grid-template-columns:1fr}.faq{height:auto}.qs{max-height:360px}#optYou{border-left:none;border-top:1px solid var(--line)}.nav{padding:0 16px}h1{font-size:clamp(28px,8vw,34px);overflow-wrap:break-word;hyphens:auto}.hero .b{padding:22px 18px 24px}#rpane{display:none}.msteps{display:block}.kc{grid-template-columns:1fr}.kl{border-right:none;border-bottom:1px solid var(--line);padding:18px 20px}.kr{padding:62px 16px 20px}.kpeek{right:-6px}.koth{grid-template-columns:1fr}.faq .p{border-left:none;border-top:1px solid var(--line)}}
+@media (max-width:900px){.wrap{grid-template-columns:1fr;padding:20px 16px 24px}.span2,.span3{grid-column:auto}.guide{grid-row:auto}.faq,.who{grid-template-columns:1fr}.faq{height:auto}.qs{max-height:360px}#optYou{border-left:none;border-top:1px solid var(--line)}.nav{padding:0 16px}h1{font-size:clamp(28px,8vw,34px);overflow-wrap:break-word;hyphens:auto}.hero .b{padding:22px 18px 24px}#rpane{display:none}.msteps{display:block}.kc{grid-template-columns:1fr}.kl{border-right:none;border-bottom:1px solid var(--line);padding:18px 20px}.kr{padding:62px 16px 20px}.kpeek{right:-6px}.koth{grid-template-columns:1fr}.faq .p{border-left:none;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -192,7 +192,7 @@ footer{max-width:1280px;margin:0 auto;padding:24px 32px 40px;font-family:'JetBra
 <div class="t mono"><span data-i="askTag"></span></div>
 <div class="p">
 <div class="say" data-i="psst"></div>
-<svg id="eyes" viewBox="0 0 120 100" width="270" aria-hidden="true"><use href="#r0"/><circle cx="45" cy="52" r="6.5" fill="#fff"/><circle class="pp" cx="45" cy="52" r="3" fill="var(--ink)"/><circle cx="75" cy="52" r="6.5" fill="#fff"/><circle class="pp" cx="75" cy="52" r="3" fill="var(--ink)"/></svg>
+<svg id="eyes" viewBox="0 0 120 88" width="300" aria-hidden="true"><use href="#r0"/><circle cx="45" cy="52" r="6.5" fill="#fff"/><circle class="pp" cx="45" cy="52" r="3" fill="var(--ink)"/><circle cx="75" cy="52" r="6.5" fill="#fff"/><circle class="pp" cx="75" cy="52" r="3" fill="var(--ink)"/></svg>
 </div>
 <div class="b">
 <form id="lead">
@@ -229,11 +229,11 @@ footer{max-width:1280px;margin:0 auto;padding:24px 32px 40px;font-family:'JetBra
 <section class="c span3" id="route">
 <div class="t mono"><span data-i="routeTag"></span></div>
 <ol class="msteps" id="msteps"></ol>
-<div class="p" id="rpane" style="min-height:0;align-items:center;padding:130px 28px 14px;overflow:visible"><svg id="rte" viewBox="0 0 540 96" style="width:100%;display:block;overflow:visible" role="group">
+<div class="p" id="rpane" style="min-height:0;align-items:center;padding:120px 28px 4px;overflow:visible"><svg id="rte" viewBox="0 0 540 88" style="width:100%;display:block;overflow:visible" role="group">
 <path d="M20 74 C70 74 70 50 120 52 S200 78 250 60 S330 40 380 52 S440 62 470 50" fill="none" stroke="#c4c4c0" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>
 <g id="paws"></g>
 <g class="cert"><rect x="466" y="10" width="56" height="74" fill="#fff" stroke="var(--ink)" stroke-width="2"/><text x="472" y="24" textLength="44" lengthAdjust="spacingAndGlyphs" font-family="JetBrains Mono" font-weight="700" font-size="7" fill="var(--ink)">CERTIFICATE</text><path d="M472 31.5 h44 M472 38.5 h44 M472 45.5 h44" stroke="var(--ink)" stroke-width="1.1"/></g>
-<g class="stamp"><circle cx="502" cy="64" r="12" fill="none" stroke="var(--ac)" stroke-width="2"/><circle cx="502" cy="64" r="9.5" fill="none" stroke="var(--ac)" stroke-width=".8"/><text x="502" y="65.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="4.2" fill="var(--ac)">PASSED</text></g>
+<g class="stamp"><circle cx="502" cy="64" r="12" fill="none" stroke="var(--ac)" stroke-width="2"/><circle cx="502" cy="64" r="9.5" fill="none" stroke="var(--ac)" stroke-width=".8"/><text x="502" y="65.9" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="5.4" fill="var(--ac)">PASS</text></g>
 </svg><div class="say rhint" data-i="rhint"></div><div class="bline rline" aria-hidden="true"></div></div>
 </section>
 
@@ -275,18 +275,18 @@ waMsg:(n,c,p)=>`Hi Raccoon TEFL! I'd like a TEFL / TESOL certificate.\nName: ${n
 whoTag:'who takes the course?',toggle:'Switch who takes the course',youH:'You do',youP:'The raccoon naps while you study at your own pace. Course access for 6 months.',racH:'The raccoon does it',racP:'The raccoon takes the course for you. Certificate in 3–14 days, depending on the course. No studying needed.',selected:'selected',
 routeTag:"the raccoon's route",rhint:"Psst! Click a paw and I'll tell you everything",routeAria:'Raccoon route, 6 clickable steps',step:'Step',close:'Close',
 faqTag:'the raccoon answers',ansH:'Ask me anything!',ansP:"Pick a question on the left and I'll pop out of the box with the answer.",
-steps:[['Request','Message the raccoon, and he will reply within one working day.'],['Free consultation','The raccoon will suggest a 120 or 168-hour course to fit your goal and budget.'],['Contract','An official contract, so everything is on paper.'],['Payment','The course is paid in full, the raccoon\'s work is a prepayment. Cash in paws, and the raccoon is on it'],['The course','Study on the centre platform, or let the raccoon take it for you.'],['Certificate','Your e-certificate from the raccoon in 3–14 days, depending on the course, or as soon as you finish the course yourself. A paper copy can be shipped to any country.']],
+steps:[['Request','Message the raccoon, and he will reply within one working day.'],['Free consultation','The raccoon will suggest a 120 or 168-hour course to fit your goal and budget.'],['Contract','An official contract, so everything is on paper.'],['Payment','The course is paid in full, the raccoon\'s work is a prepayment. Cash in paws, and the raccoon is on it!'],['The course','Study on the centre platform, or let the raccoon take it for you.'],['Certificate','Your e-certificate from the raccoon in 3–14 days, depending on the course, or as soon as you finish the course yourself. A paper copy can be shipped to any country.']],
 faq:[
 ['What does the raccoon recommend?','My pick is the Level 5 TEFL from The TEFL Academy: 168 hours, regulated by Ofqual (awarded by Qualifi) with a DEAC-approved curriculum. Not as short as 120 hours, not as long as the longest courses, and the same level as CELTA.'],
 ['Can the raccoon do a different course?','Of course. Already enrolled somewhere else, or have a provider in mind? Just tell the raccoon which course, and he will take care of that one too.'],
-['Why do I need a TEFL certificate?','Most schools and online platforms abroad ask for one, and in countries like China and Vietnam it is part of the work visa paperwork. It also teaches the basics: planning lessons, managing a class and teaching grammar.'],
+['Why do I need a TEFL certificate?','Most schools and online platforms abroad ask for one, and in China and Southeast Asia it is part of the work visa paperwork. It also teaches the basics: planning lessons, managing a class and teaching grammar.'],
 ['TEFL or TESOL - what is the difference?','Almost none. Both let you teach English abroad, and schools in Asia accept them the same way. That is why you get both.'],
 ['How many hours do I need?','120 hours is the standard most jobs and visas ask for. A 168-hour Level 5 course helps you stand out and earn more.'],
 ['What is a Level 5 TEFL?','A course regulated by Ofqual at Level 5 of the UK framework, the same level of difficulty as CELTA and Trinity CertTESOL, roughly first-year university. It looks stronger on a CV and can help with better-paid jobs. CELTA still has more live teaching practice.'],
 ['What does "accredited" mean?','An independent body has checked the course. There is no single world TEFL authority, so look for a named accreditor with its own website. Red flags: "internationally recognised" with no name, or an accreditor that exists only on the provider\'s site.'],
 ['Which British accreditations count?','The strongest is Ofqual, the UK government regulator: Ofqual-regulated courses have a number on its public register and are awarded by bodies like TQUK, Qualifi or Highfield. ACTDEC and the CPD Certification Service are independent UK bodies that accredit online courses, which is fine for most schools.'],
 ['And American accreditations?','Look for ACCET or DEAC. Both are recognised by the US Department of Education, so they are a good sign for American employers and programmes.'],
-['Will it work for China and Vietnam?','Yes, a 120-hour certificate from an accredited provider is what schools there usually ask for. For a work visa it normally has to be notarised and legalised or apostilled. Rules change, so the raccoon checks them with you.'],
+['Will it work for China and Southeast Asia?','Yes, a 120-hour certificate from an accredited provider is what schools there usually ask for. For a work visa it normally has to be notarised and legalised or apostilled. Rules change, so the raccoon checks them with you.'],
 ['Electronic or paper?','The e-certificate arrives first. A paper copy can be shipped to any country.'],
 ['Does the certificate expire?','No. A TEFL certificate is valid for life.']],
 wow:['Good one!','No problem!','Simple!','Easy one!','Here we go!','Ooh, nice!','Listen up!','Great question!','Sure thing!','Yep!','Easy!','Good news!']},
@@ -296,18 +296,18 @@ waMsg:(n,c,p)=>`Здравствуйте, Raccoon TEFL! Хочу сертифи�
 whoTag:'кто проходит курс?',toggle:'Переключить, кто проходит курс',youH:'Вы сами',youP:'Енот спит, а вы учитесь в своём темпе. Доступ к курсу на 6 месяцев.',racH:'Енот всё сделает',racP:'Енот проходит курс за вас. Сертификат за 3–14 дней в зависимости от курса. Учиться не нужно.',selected:'выбрано',
 routeTag:'путь енота',rhint:'Пс-с! Нажмите на лапку — всё расскажу',routeAria:'Путь енота, 6 шагов',step:'Шаг',close:'Закрыть',
 faqTag:'енот отвечает',ansH:'Спрашивайте!',ansP:'Выберите вопрос слева — я выскочу из коробки с ответом.',
-steps:[['Заявка','Напишите еноту — он ответит в течение рабочего дня.'],['Бесплатная консультация','Енот подскажет курс на 120 или 168 часов под вашу цель и бюджет.'],['Договор','Официальный договор — всё на бумаге.'],['Оплата','Курс оплачиваете полностью, а работу енота — по предоплате. Денежки в лапки — и енот уже в деле'],['Курс','Учитесь на платформе центра или доверьте курс еноту.'],['Сертификат','Электронный сертификат от енота — за 3–14 дней в зависимости от курса или сразу, как пройдёте курс сами. Бумажную копию можно отправить в любую страну.']],
+steps:[['Заявка','Напишите еноту — он ответит в течение рабочего дня.'],['Бесплатная консультация','Енот подскажет курс на 120 или 168 часов под вашу цель и бюджет.'],['Договор','Официальный договор — всё на бумаге.'],['Оплата','Курс оплачиваете полностью, а работу енота — по предоплате. Денежки в лапки — и енот уже в деле!'],['Курс','Учитесь на платформе центра или доверьте курс еноту.'],['Сертификат','Электронный сертификат от енота — за 3–14 дней в зависимости от курса или сразу, как пройдёте курс сами. Бумажную копию можно отправить в любую страну.']],
 faq:[
 ['Что советует енот?','Мой выбор — TEFL Level 5 от The TEFL Academy: 168 часов, регулируется Ofqual (выдаёт Qualifi), программа одобрена DEAC. Не так мало, как 120 часов, и не так долго, как самые длинные курсы, а по уровню равен CELTA.'],
 ['Может ли енот пройти другой курс?','Конечно. Уже записались на курс в другом месте или есть любимый провайдер? Просто скажите еноту, какой курс, — он возьмётся и за него.'],
-['Зачем нужен сертификат TEFL?','Его просят большинство школ и онлайн-платформ за рубежом, а в Китае и Вьетнаме он входит в документы для рабочей визы. Курс также учит основам: планировать уроки, вести класс и объяснять грамматику.'],
+['Зачем нужен сертификат TEFL?','Его просят большинство школ и онлайн-платформ за рубежом, а в Китае и Юго-Восточной Азии он входит в документы для рабочей визы. Курс также учит основам: планировать уроки, вести класс и объяснять грамматику.'],
 ['Чем TEFL отличается от TESOL?','Почти ничем. Оба дают право преподавать английский за рубежом, и школы в Азии принимают их одинаково. Поэтому вы получаете оба.'],
 ['Сколько часов мне нужно?','120 часов — стандарт, который просят большинство вакансий и виз. Курс Level 5 на 168 часов поможет выделиться и получать больше.'],
 ['Что такое TEFL Level 5?','Курс, который регулирует Ofqual на 5-м уровне британской системы квалификаций — это тот же уровень сложности, что у CELTA и Trinity CertTESOL, примерно первый курс университета. Он сильнее смотрится в резюме и помогает претендовать на более высокую зарплату. На CELTA при этом больше живой практики.'],
 ['Что значит «аккредитован»?','Курс проверила независимая организация. Единого мирового органа для TEFL нет, поэтому ищите аккредитацию с конкретным названием и собственным сайтом. Тревожные признаки: «международное признание» без названия или аккредитатор, который существует только на сайте школы.'],
 ['Какие британские аккредитации ценятся?','Самая сильная — Ofqual, государственный регулятор Великобритании: такие курсы есть в его открытом реестре и выдаются через TQUK, Qualifi или Highfield. ACTDEC и CPD Certification Service — независимые британские организации, которые аккредитуют онлайн-курсы. Для большинства школ этого достаточно.'],
 ['А американские аккредитации?','Ищите ACCET или DEAC. Обе признаны Министерством образования США — хороший знак для американских работодателей и программ.'],
-['Подойдёт ли для Китая и Вьетнама?','Да, школы там обычно просят сертификат на 120 часов от аккредитованного центра. Для рабочей визы его, как правило, нужно заверить и легализовать или поставить апостиль. Правила меняются, поэтому енот проверит их вместе с вами.'],
+['Подойдёт ли для Китая и Юго-Восточной Азии?','Да, школы там обычно просят сертификат на 120 часов от аккредитованного центра. Для рабочей визы его, как правило, нужно заверить и легализовать или поставить апостиль. Правила меняются, поэтому енот проверит их вместе с вами.'],
 ['Электронный или бумажный?','Сначала приходит электронный. Бумажную копию можно отправить в любую страну.'],
 ['У сертификата есть срок действия?','Нет. Сертификат TEFL действует бессрочно.']],
 wow:['Хороший вопрос!','Без проблем!','Всё просто!','Легко!','Смотрите!','О, интересно!','Слушайте!','Отличный вопрос!','Конечно!','Ага!','Проще простого!','Хорошая новость!']}};
@@ -357,7 +357,7 @@ const pr=pane.getBoundingClientRect(),ur=u.getBoundingClientRect(),sr=rte.getBou
 bub=document.createElement('div');bub.className='bub';bub.setAttribute('role','dialog');bub.innerHTML=`<button aria-label="${T[L].close}">×</button><h4>${s[0]}${i===PTS.length-1?'!':''}</h4><div>${s[1]}</div>`;pane.append(bub);
 /* the bubble sits just above the highest paw and to the left of the certificate, so it never covers paws or the certificate */
 const ceil=pawCeil()+svgTop,certL=document.querySelector('#rte .cert').getBoundingClientRect().left-pr.left;
-const w=310,left=Math.max(8,Math.min(pr.width-w-8,certL-w-12,cx-w/2)),bTop=Math.max(8,ceil-bub.offsetHeight-26);bub.style.left=left+'px';bub.style.setProperty('--tx',Math.max(22,Math.min(w-22,cx-left))+'px');bub.style.top=bTop+'px';
+const w=350,left=Math.max(8,Math.min(pr.width-w-8,certL-w-12,cx-w/2)),bTop=Math.max(8,ceil-bub.offsetHeight-26);bub.style.left=left+'px';bub.style.setProperty('--tx',Math.max(22,Math.min(w-22,cx-left))+'px');bub.style.top=bTop+'px';
 const lineTop=bTop+bub.offsetHeight+16,lineH=pawTop-lineTop-6;if(lineH>4){bline=document.createElement('div');bline.className='bline';bline.style.left=cx+'px';bline.style.top=lineTop+'px';bline.style.height=lineH+'px';pane.append(bline);}
 bub.querySelector('button').onclick=e=>{e.stopPropagation();closeStep()};bub.onclick=e=>e.stopPropagation();}
 /* top of the highest paw, measured from the top of the route drawing */
