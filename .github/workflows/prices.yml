@@ -1,0 +1,24 @@
+# Once a day: read the current The TEFL Academy course prices and,
+# only if they changed, save them to prices.json (the calculator reads it).
+name: Update course prices
+on:
+  schedule:
+    - cron: "15 6 * * *"   # every day 06:15 UTC
+  workflow_dispatch: {}      # can also be started by hand on GitHub
+permissions:
+  contents: write
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I scripts/update_prices.py
+      - name: Save if changed
+        run: |
+          if [ -n "$(git status --porcelain prices.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add prices.json
+            git commit -m "Update course prices"
+            git push
+          fi
