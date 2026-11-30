@@ -141,7 +141,7 @@ h1,.opt h3,.ktitle{text-wrap:balance}
 .kpeek{position:absolute;right:-30px;top:-56px}
 .khd{font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:500}
 .kline{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1.5px dashed #b4b2a9}
-.ktot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;font-family:var(--comic);font-size:24px;letter-spacing:.04em;text-transform:uppercase}
+.ktot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding-top:12px;font-family:var(--comic);font-size:24px;letter-spacing:.04em;text-transform:uppercase}
 .ktot b{font-family:Onest,sans-serif;font-weight:600;font-size:30px;letter-spacing:0;text-transform:none;background:var(--ac);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:2px 10px;line-height:1.1;transform:rotate(1.5deg);white-space:nowrap}
 .knote{font-size:10.5px;color:#5f5e5a;margin-top:14px;line-height:1.5}
 .kpaper .btn{margin-top:16px;width:100%;justify-content:center}
@@ -161,6 +161,8 @@ svg.paused.s7 .stamp{opacity:1}
 /* phone route: readable vertical list instead of tiny paws */
 .msteps{display:none;list-style:none;margin:0;padding:6px 16px 18px;background-color:var(--pane);background-image:radial-gradient(#c4c4c0 .8px,transparent .8px);background-size:6px 6px}
 .msteps li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed #c4c4c0}
+.msteps li>div{min-width:0;flex:1}
+@media (max-width:400px){.msteps h4{font-size:19px}}
 .msteps li:last-child{border-bottom:none}
 .msteps .mp{flex:0 0 34px;height:34px;display:flex;align-items:center;justify-content:center;background:#fff;border:1.5px solid var(--ink);border-radius:50%}
 .msteps .mp svg{width:18px;height:18px;color:var(--ink)}
@@ -193,7 +195,7 @@ svg.paused.s7 .stamp{opacity:1}
 .ans.pop{animation:pop .35s cubic-bezier(.34,1.6,.64,1)}
 footer{max-width:1280px;margin:0 auto;padding:4px 32px 28px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#5f5e5a}
 @media (prefers-reduced-motion:reduce){.paw,.stamp,.cert,.zz,.breathe,.read,.page,.tassel{animation:none}.paw,.zz{opacity:1}}
-@media (max-width:900px){.wrap{grid-template-columns:1fr;padding:20px 16px 24px}.span2,.span3{grid-column:auto}.guide{grid-row:auto}.faq,.who{grid-template-columns:1fr}.faq{height:auto}.qs{max-height:360px}#optYou{border-left:none;border-top:1px solid var(--line)}.nav{padding:0 16px}h1{font-size:clamp(28px,8vw,34px);overflow-wrap:break-word;hyphens:auto}.hero .b{padding:22px 18px 24px}#rpane{display:none}.msteps{display:block}.kc{grid-template-columns:1fr}.kl{border-right:none;border-bottom:1px solid var(--line);padding:18px 20px}.kr{padding:66px 18px 34px}.kpeek{right:-8px}.koth{grid-template-columns:1fr}.faq .p{border-left:none;border-top:1px solid var(--line)}}
+@media (max-width:900px){.wrap{grid-template-columns:1fr;padding:20px 16px 24px}.span2,.span3{grid-column:auto}.guide{grid-row:auto}.faq,.who{grid-template-columns:1fr}.faq{height:auto}.qs{max-height:360px}#optYou{border-left:none;border-top:1px solid var(--line)}.nav{padding:0 16px}h1{font-size:clamp(28px,8vw,34px);overflow-wrap:break-word;hyphens:auto}.hero .b{padding:22px 18px 24px}#rpane{display:none}.msteps{display:block}.kc{grid-template-columns:1fr}.kl{border-right:none;border-bottom:1px solid var(--line);padding:18px 20px}.kr{padding:66px 16px 34px}.kpeek{right:-8px}.kpaper{padding:16px 16px 14px}.ktot b{font-size:26px;margin-left:auto}.koth{grid-template-columns:1fr}.faq .p{border-left:none;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -304,7 +306,7 @@ const T={
 en:{title:'Raccoon TEFL — TEFL / TESOL pass',heroTag:'tefl / tesol pass',heroH1:'Your international teaching certificate, <span class="hl">minus the hassle</span>',heroP:'TEFL and TESOL with British (Ofqual) and American (DEAC) accreditation. Study yourself or let Raccoon handle the course for you. Completed in 3–14 days, depending on the course you choose.',
 askTag:'ask Raccoon',psst:'Psst! I know a shortcut.',fName:'Name',fContact:'Telegram, WhatsApp or email',fMsg:'Message',ferr:"Raccoon couldn't send this. Please rephrase your message.",optSelf:'I study myself',optRac:'Raccoon does it',optUnsure:'Not sure yet',send:'Send to Raccoon',gotIt:'Almost there!',reply:'WhatsApp opened with your message. Just press send. Raccoon replies within one working day.',waAgain:'→ open WhatsApp again',
 waMsg:(n,c,p,m)=>`Hi Raccoon TEFL! I'd like a TEFL / TESOL certificate.\nName: ${n}\nContact: ${c}\nPlan: ${p}`+(m?`\nMessage: ${m}`:''),
-whoTag:'who takes the course?',toggle:'Switch who takes the course',youH:'You do',youP:'Raccoon naps while you study at your own pace. Course access for 6 months.',racH:'Raccoon does it',racP:'Raccoon takes the course for you. Certificate in 3–14 days, depending on the course. No studying needed.',selected:'selected',
+whoTag:'who takes the course?',toggle:'Switch who takes the course',youH:'You do',youP:'Raccoon naps while you study at your own pace. Course access for 6 months.',racH:'Raccoon does it',racP:'Raccoon takes the course for you. Certificate in 3–14 days, depending on the course. The course materials stay with you.',selected:'selected',
 routeTag:"Raccoon's route",rhint:"Click a paw and I'll tell you everything",routeAria:'Raccoon route, 6 clickable steps',step:'Step',close:'Close',
 faqTag:'Raccoon answers',ansH:'Ask me anything!',ansP:"Pick a question on the left and I'll pop out of the box with the answer.",ansPm:"Pick a question above and I'll pop out of the box with the answer.",
 steps:[['Request','Message Raccoon, and he will reply within one working day.'],['Free consultation','Raccoon will suggest a 120 or 168-hour course to fit your goal and budget.'],['Contract','An official contract, so everything is on paper.'],['Payment','The course is paid in full, Raccoon\'s work is a 50% prepayment. Cash in paws, and Raccoon is on it!'],['The course','Study on the centre platform, or let Raccoon take it for you.'],['Certificate','Your e-certificate from Raccoon in 3–14 days, depending on the course, or as soon as you finish the course yourself. A paper copy can be shipped to any country.']],
@@ -325,7 +327,7 @@ wow:['Good one!','No problem!','Simple!','Easy one!','Here we go!','Ooh, nice!',
 ru:{title:'Raccoon TEFL — TEFL / TESOL под ключ',heroTag:'tefl / tesol под ключ',heroH1:'Международный сертификат преподавателя <span class="hl">без лишних хлопот</span>',heroP:'TEFL и TESOL с британской (Ofqual) и американской (DEAC) аккредитацией. Учитесь сами или доверьте курс еноту. Прохождение за 3–14 дней — в зависимости от выбранного курса.',
 askTag:'спросите енота',psst:'Пс-с! Я знаю короткий путь.',fName:'Имя',fContact:'Telegram, WhatsApp или email',fMsg:'Сообщение',ferr:'Енот не может отправить это сообщение. Пожалуйста, переформулируйте его.',optSelf:'Учусь сам(а)',optRac:'Енот всё сделает',optUnsure:'Пока не знаю',send:'Отправить еноту',gotIt:'Почти готово!',reply:'Открылся WhatsApp с вашим сообщением — осталось нажать «Отправить». Енот ответит в течение рабочего дня.',waAgain:'→ открыть WhatsApp ещё раз',
 waMsg:(n,c,p,m)=>`Здравствуйте, Raccoon TEFL! Хочу сертификат TEFL / TESOL.\nИмя: ${n}\nКонтакт: ${c}\nФормат: ${p}`+(m?`\nСообщение: ${m}`:''),
-whoTag:'кто проходит курс?',toggle:'Переключить, кто проходит курс',youH:'Вы сами',youP:'Енот спит, а вы учитесь в своём темпе. Доступ к курсу на 6 месяцев.',racH:'Енот всё сделает',racP:'Енот проходит курс за вас. Сертификат за 3–14 дней в зависимости от курса. Учиться не нужно.',selected:'выбрано',
+whoTag:'кто проходит курс?',toggle:'Переключить, кто проходит курс',youH:'Вы сами',youP:'Енот спит, а вы учитесь в своём темпе. Доступ к курсу на 6 месяцев.',racH:'Енот всё сделает',racP:'Енот проходит курс за вас. Сертификат за 3–14 дней в зависимости от курса. Материалы курса остаются у вас.',selected:'выбрано',
 routeTag:'путь енота',rhint:'Нажмите на лапку — всё расскажу',routeAria:'Путь енота, 6 шагов',step:'Шаг',close:'Закрыть',
 faqTag:'енот отвечает',ansH:'Спрашивайте!',ansP:'Выберите вопрос слева — я выскочу из коробки с ответом.',ansPm:'Выберите вопрос выше — я выскочу из коробки с ответом.',
 steps:[['Заявка','Напишите еноту — он ответит в течение рабочего дня.'],['Бесплатная консультация','Енот подскажет курс на 120 или 168 часов под вашу цель и бюджет.'],['Договор','Официальный договор — всё на бумаге.'],['Оплата','Курс оплачиваете полностью, а работу енота — по предоплате 50%. Денежки в лапки — и енот уже в деле!'],['Курс','Учитесь на платформе центра или доверьте курс еноту.'],['Сертификат','Электронный сертификат от енота — за 3–14 дней в зависимости от курса или сразу, как пройдёте курс сами. Бумажную копию можно отправить в любую страну.']],
@@ -351,7 +353,7 @@ kNote:d=>`Based on theteflacademy.com prices as of ${d}. They change with sales.
 Object.assign(T.ru,{calcTag:'сколько стоит с енотом?',calc1:'1. Выберите курс',calc2:'2. Кто проходит?',segRac:'Енот всё сделает',segSelf:'Учусь сам(а)',othPrice:'Цена курса, ₽',othHours:'Часов в курсе',
 kNames:{l3:'Online Level 3 TEFL Certificate (120 ч)',l5:'Online Level 5 TEFL Diploma (168 ч)',oth:'Другой курс'},kRec:'енот советует',kH:'ч',kYour:'ваша цена',
 kBill:'счёт от енота',kCourse:'Курс',kCourseTTA:'Курс (The TEFL Academy)',kFee:'Покупка и прохождение за вас',kTotal:'Итого',kEnter:'Введите цену курса',
-kNote:d=>`По ценам theteflacademy.com на ${d} — они меняются во время распродаж.`,kRate:r=>`Курс: $1 = ${r} ₽, обновляется ежедневно <span style="white-space:nowrap">(<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>).</span>`,kNoteOth:'По цене курса, которую вы указали.',kCta:'Спросить енота',kLoc:'ru-RU'});
+kNote:d=>`По ценам theteflacademy.com на ${d} — они меняются во время распродаж.`,kRate:r=>`Курс: $1 = ${r} ₽, обновляется ежедневно.<br><span style="white-space:nowrap">(<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>)</span>`,kNoteOth:'По цене курса, которую вы указали.',kCta:'Спросить енота',kLoc:'ru-RU'});
 /* forest: flat swaying trees in the free side margins (only when the screen is wider than the page) */
 (function(){const NSs='http://www.w3.org/2000/svg';
 const pine=(x,b,h,c,d)=>{const w=h*.52;return `<g class="sway" style="animation-delay:${d}s"><rect x="${x-h*.035}" y="${b-h*.16}" width="${h*.07}" height="${h*.16}" fill="#9C9A93"/><polygon points="${x},${b-h} ${x+w*.38},${b-h*.62} ${x-w*.38},${b-h*.62}" fill="${c}"/><polygon points="${x},${b-h*.8} ${x+w*.46},${b-h*.36} ${x-w*.46},${b-h*.36}" fill="${c}"/><polygon points="${x},${b-h*.56} ${x+w*.54},${b-h*.12} ${x-w*.54},${b-h*.12}" fill="${c}"/></g>`;};
@@ -376,8 +378,8 @@ function peekOnce(){const ps=[...document.querySelectorAll('#forest .peek')];if(
  p.addEventListener('animationend',()=>p.classList.remove('go'),{once:true});p.classList.add('go');}
 (function loop(first){setTimeout(()=>{peekOnce();loop(false);},first?5000+Math.random()*10000:15000+Math.random()*30000);})(true);})();
 /* typography: keep short words (prepositions, conjunctions, numbers) on the same line as the next word, and never start a line with a dash */
-const nb=x=>typeof x!=='string'?x:x.replace(/(?<=^|[\s(«"])([A-Za-zА-Яа-яЁё]{1,2}|\d+(?:[–-]\d+)?|\$\d+)\s+(?=[^\s<])/g,'$1 ').replace(/\s+([—–])\s/g,' $1 ').replace(/(\d)([–-])(\d)/g,'$1⁠$2⁠$3');
-const nbAll=o=>{for(const k in o){const v=o[k];if(typeof v==='string')o[k]=nb(v);else if(v&&typeof v==='object')nbAll(v);}};nbAll(T);
+const nb=x=>typeof x!=='string'?x:x.replace(/(?<=^|[\s(«"])([A-Za-zА-Яа-яЁё]{1,2}|\d+(?:[–-]\d+)?|\$\d+)\s+(?=[^\s<])/g,'$1 ').replace(/\s+([—–])\s/g,' $1 ').replace(/(\d)([–-])(\d)/g,'$1⁠$2⁠$3').replace(/ ([^\s<>]{1,14}(?:<\/[a-z]+>)?)$/,(m,w,o,str)=>((str.match(/\s/g)||[]).length>=3?' ':' ')+w).replace(/(^|[\s(«])([A-Za-zА-Яа-яЁё]{1,4})-(?=[A-Za-zА-Яа-яЁё])/g,'$1$2-⁠');
+const nbAll=o=>{for(const k in o){if(k==='kLoc')continue;const v=o[k];if(typeof v==='string')o[k]=nb(v);else if(v&&typeof v==='object')nbAll(v);}};nbAll(T);
 let L='en';
 
 /* eyes follow */
@@ -489,7 +491,7 @@ const name=oth?(self?t.kNames.oth:`${t.kNames.oth} · ${oH} ${t.kH}`):t.kNames[k
 const cp=oth?(isRub()?up100(p*1.25):Math.round(p*1.25)):fromUsd(p*1.25),extra=self?0:fromUsd(fee),total=cp+extra;
 const d=new Date((PR.updated||'2026-11-30')+'T12:00:00').toLocaleDateString(t.kLoc,{day:'numeric',month:'short',year:'numeric'});
 const fx=isRub()?t.kRate(rate().toFixed(2).replace('.',',')):'';
-kbill.innerHTML=`<div class="ktitle">${t.kBill}</div><div class="kmeta"><span class="khd">${name}</span></div>`+(ok?`<div class="kline"><span>${t.kCourse}</span><span>${money(cp)}</span></div>`+(self?'':`<div class="kline"><span>${t.kFee}</span><span>${money(extra)}</span></div>`)+
+kbill.innerHTML=`<div class="ktitle">${t.kBill}</div><div class="kmeta"><span class="khd">${nb(name)}</span></div>`+(ok?`<div class="kline"><span>${t.kCourse}</span><span>${money(cp)}</span></div>`+(self?'':`<div class="kline"><span>${t.kFee}</span><span>${money(extra)}</span></div>`)+
 `<div class="ktot"><span>${t.kTotal}</span><b>${money(total)}</b></div>`:`<div class="kline"><span>${t.kEnter}</span><span>—</span></div><div class="ktot"><span>${t.kTotal}</span><b>${isRub()?'— ₽':'$—'}</b></div>`)+
 (()=>{const nt=(oth?t.kNoteOth+(fx?' ':''):'')+fx;return nt?`<div class="knote">${nb(nt)}</div>`:''})();
 }
