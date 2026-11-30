@@ -96,9 +96,16 @@ input:focus,select:focus{outline:2px solid var(--ac);outline-offset:1px}
 #forest{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 #forest .sway{transform-box:fill-box;transform-origin:50% 100%;animation:fsway 6s ease-in-out infinite alternate}
 @keyframes fsway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
-#forest .peek{--fur:#FF6A1A;--fur2:#D9540F;transform-box:view-box;animation:fpeek 9s ease-in-out infinite}
-@keyframes fpeek{0%,50%{transform:translateX(0) rotate(0)}58%,82%{transform:translateX(var(--px)) rotate(var(--pr))}64%{transform:translateX(var(--px)) rotate(calc(var(--pr) * .4))}90%,100%{transform:translateX(0) rotate(0)}}
-@media (prefers-reduced-motion:reduce){#forest .sway{animation:none}#forest .peek{animation:none;transform:translateX(var(--px)) rotate(var(--pr))}}
+#forest .peek{--fur:#FF6A1A;--fur2:#D9540F;transform-box:view-box}
+#forest .peek.go{animation:fpeek 5s ease-in-out 1}
+@keyframes fpeek{0%{transform:translateX(0) rotate(0)}18%,76%{transform:translateX(var(--px)) rotate(var(--pr))}30%{transform:translateX(var(--px)) rotate(calc(var(--pr) * .4))}94%,100%{transform:translateX(0) rotate(0)}}
+@media (prefers-reduced-motion:reduce){#forest .sway{animation:none}#forest .peek.r{animation:none;transform:translateX(var(--px)) rotate(var(--pr))}}
+/* message box + hidden bot trap */
+textarea{border:1.5px solid var(--ink);padding:9px 12px;font:inherit;font-size:14px;background:#fff;border-radius:0;resize:none;height:62px}
+textarea:focus{outline:2px solid var(--ac);outline-offset:1px}
+.mcount{align-self:flex-end;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:400;color:#5f5e5a;margin-top:-2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ferr{font-size:12px;color:#B3261E}.ferr:empty{display:none}
 /* typography: balanced headlines, no single word left alone on the last line */
 h1,.opt h3,.ktitle{text-wrap:balance}
 .hero p,.opt .b div,.bub div,.ans div,.msteps p,.knote,.say{text-wrap:pretty}
@@ -214,7 +221,10 @@ footer{max-width:1280px;margin:0 auto;padding:4px 32px 28px;font-family:'JetBrai
 <form id="lead">
 <label><span data-i="fName"></span><input required name="name" autocomplete="name"></label>
 <label><span data-i="fContact"></span><input required name="contact"></label>
-<label><span data-i="fPlan"></span><select name="plan" id="plan"><option value="raccoon" data-i="optRac" selected></option><option value="self" data-i="optSelf"></option><option value="unsure" data-i="optUnsure"></option></select></label>
+<label><span data-i="fMsg"></span><textarea name="message" id="fmsg" maxlength="100" rows="2"></textarea><span class="mcount" id="mcount" aria-live="polite">0/100</span></label>
+<input type="hidden" name="plan" id="plan" value="raccoon">
+<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="ferr" id="ferr" role="alert"></div>
 <button class="btn or" type="submit" style="justify-content:center;margin-top:4px" data-i="send"></button>
 </form>
 <div class="thanks" id="thanks"><h4 data-i="gotIt"></h4><div style="font-size:14px" data-i="reply"></div><a id="waAgain" class="btn" style="margin-top:14px" target="_blank" rel="noopener" data-i="waAgain"></a></div>
@@ -286,10 +296,10 @@ footer{max-width:1280px;margin:0 auto;padding:4px 32px 28px;font-family:'JetBrai
 const NS='http://www.w3.org/2000/svg';
 const T={
 en:{title:'Raccoon TEFL — TEFL / TESOL, all included',heroTag:'tefl / tesol, all included',heroH1:'Your international teaching certificate, <span class="hl">minus the hassle</span>',heroP:'TEFL and TESOL with British (Ofqual) and American (DEAC) accreditation. Study yourself or let the raccoon handle the course for you. Completed in 3–14 days, depending on the course you choose.',
-askTag:'ask the raccoon',psst:'Psst! I know a shortcut.',fName:'Name',fContact:'Telegram, WhatsApp or email',fPlan:'Plan',optSelf:'I study myself',optRac:'The raccoon does it',optUnsure:'Not sure yet',send:'Send to the raccoon',gotIt:'Almost there!',reply:'WhatsApp opened with your message. Just press send. The raccoon replies within one working day.',waAgain:'→ open WhatsApp again',
-waMsg:(n,c,p)=>`Hi Raccoon TEFL! I'd like a TEFL / TESOL certificate.\nName: ${n}\nContact: ${c}\nPlan: ${p}`,
+askTag:'ask the raccoon',psst:'Psst! I know a shortcut.',fName:'Name',fContact:'Telegram, WhatsApp or email',fMsg:'Message (optional)',ferr:"The raccoon couldn't send this. Please rephrase your message.",optSelf:'I study myself',optRac:'The raccoon does it',optUnsure:'Not sure yet',send:'Send to the raccoon',gotIt:'Almost there!',reply:'WhatsApp opened with your message. Just press send. The raccoon replies within one working day.',waAgain:'→ open WhatsApp again',
+waMsg:(n,c,p,m)=>`Hi Raccoon TEFL! I'd like a TEFL / TESOL certificate.\nName: ${n}\nContact: ${c}\nPlan: ${p}`+(m?`\nMessage: ${m}`:''),
 whoTag:'who takes the course?',toggle:'Switch who takes the course',youH:'You do',youP:'The raccoon naps while you study at your own pace. Course access for 6 months.',racH:'The raccoon does it',racP:'The raccoon takes the course for you. Certificate in 3–14 days, depending on the course. No studying needed.',selected:'selected',
-routeTag:"the raccoon's route",rhint:"Psst! Click a paw and I'll tell you everything",routeAria:'Raccoon route, 6 clickable steps',step:'Step',close:'Close',
+routeTag:"the raccoon's route",rhint:"Click a paw and I'll tell you everything",routeAria:'Raccoon route, 6 clickable steps',step:'Step',close:'Close',
 faqTag:'the raccoon answers',ansH:'Ask me anything!',ansP:"Pick a question on the left and I'll pop out of the box with the answer.",
 steps:[['Request','Message the raccoon, and he will reply within one working day.'],['Free consultation','The raccoon will suggest a 120 or 168-hour course to fit your goal and budget.'],['Contract','An official contract, so everything is on paper.'],['Payment','The course is paid in full, the raccoon\'s work is a 50% prepayment. Cash in paws, and the raccoon is on it!'],['The course','Study on the centre platform, or let the raccoon take it for you.'],['Certificate','Your e-certificate from the raccoon in 3–14 days, depending on the course, or as soon as you finish the course yourself. A paper copy can be shipped to any country.']],
 faq:[
@@ -307,10 +317,10 @@ faq:[
 ['Does the certificate expire?','No. A TEFL certificate is valid for life.']],
 wow:['Good one!','No problem!','Simple!','Easy one!','Here we go!','Ooh, nice!','Listen up!','Great question!','Sure thing!','Yep!','Easy!','Good news!']},
 ru:{title:'Raccoon TEFL — TEFL / TESOL под ключ',heroTag:'tefl / tesol под ключ',heroH1:'Международный сертификат преподавателя <span class="hl">без лишних хлопот</span>',heroP:'TEFL и TESOL с британской (Ofqual) и американской (DEAC) аккредитацией. Учитесь сами или доверьте курс еноту. Прохождение за 3–14 дней — в зависимости от выбранного курса.',
-askTag:'спросите енота',psst:'Пс-с! Я знаю короткий путь.',fName:'Имя',fContact:'Telegram, WhatsApp или email',fPlan:'Формат',optSelf:'Учусь сам(а)',optRac:'Енот всё сделает',optUnsure:'Пока не знаю',send:'Отправить еноту',gotIt:'Почти готово!',reply:'Открылся WhatsApp с вашим сообщением — осталось нажать «Отправить». Енот ответит в течение рабочего дня.',waAgain:'→ открыть WhatsApp ещё раз',
-waMsg:(n,c,p)=>`Здравствуйте, Raccoon TEFL! Хочу сертификат TEFL / TESOL.\nИмя: ${n}\nКонтакт: ${c}\nФормат: ${p}`,
+askTag:'спросите енота',psst:'Пс-с! Я знаю короткий путь.',fName:'Имя',fContact:'Telegram, WhatsApp или email',fMsg:'Сообщение (необязательно)',ferr:'Енот не может отправить это сообщение. Пожалуйста, переформулируйте его.',optSelf:'Учусь сам(а)',optRac:'Енот всё сделает',optUnsure:'Пока не знаю',send:'Отправить еноту',gotIt:'Почти готово!',reply:'Открылся WhatsApp с вашим сообщением — осталось нажать «Отправить». Енот ответит в течение рабочего дня.',waAgain:'→ открыть WhatsApp ещё раз',
+waMsg:(n,c,p,m)=>`Здравствуйте, Raccoon TEFL! Хочу сертификат TEFL / TESOL.\nИмя: ${n}\nКонтакт: ${c}\nФормат: ${p}`+(m?`\nСообщение: ${m}`:''),
 whoTag:'кто проходит курс?',toggle:'Переключить, кто проходит курс',youH:'Вы сами',youP:'Енот спит, а вы учитесь в своём темпе. Доступ к курсу на 6 месяцев.',racH:'Енот всё сделает',racP:'Енот проходит курс за вас. Сертификат за 3–14 дней в зависимости от курса. Учиться не нужно.',selected:'выбрано',
-routeTag:'путь енота',rhint:'Пс-с! Нажмите на лапку — всё расскажу',routeAria:'Путь енота, 6 шагов',step:'Шаг',close:'Закрыть',
+routeTag:'путь енота',rhint:'Нажмите на лапку — всё расскажу',routeAria:'Путь енота, 6 шагов',step:'Шаг',close:'Закрыть',
 faqTag:'енот отвечает',ansH:'Спрашивайте!',ansP:'Выберите вопрос слева — я выскочу из коробки с ответом.',
 steps:[['Заявка','Напишите еноту — он ответит в течение рабочего дня.'],['Бесплатная консультация','Енот подскажет курс на 120 или 168 часов под вашу цель и бюджет.'],['Договор','Официальный договор — всё на бумаге.'],['Оплата','Курс оплачиваете полностью, а работу енота — по предоплате 50%. Денежки в лапки — и енот уже в деле!'],['Курс','Учитесь на платформе центра или доверьте курс еноту.'],['Сертификат','Электронный сертификат от енота — за 3–14 дней в зависимости от курса или сразу, как пройдёте курс сами. Бумажную копию можно отправить в любую страну.']],
 faq:[
@@ -347,11 +357,15 @@ let el=null;function draw(){const W=innerWidth,H=innerHeight,side=(W-1280)/2;
     that pine and the raccoon are drawn last, so they stand in front of the other trees */
  let k=Math.floor(n/2);if(k%3===1)k++;let front='';
  for(const [sx,dir] of [[0,1],[W,-1]])for(let i=0;i<n;i++){const x=sx+dir*(20+i*(side+40)/(n+.5)),h=Math.min(H*.42,180+((i*73)%120)),b=H+8-((i*37)%30),tree=(i%3===1?round:pine)(x,b,h,cols[i%3],-(i*0.9));
-  if(dir<0&&i===k&&side>=200){const sc=Math.max(.45,Math.min(.65,h/350)),hy=b-h*.3;front=`<g transform="translate(${x-60*sc} ${hy-50*sc}) scale(${sc})"><g class="peek" style="--px:${-Math.round(h*.2/sc)}px;--pr:-14deg;transform-origin:60px 100px"><use href="#r0"/><use href="#re"/></g></g>`+tree;}
+  if(i===k&&side>=200){const sc=Math.max(.45,Math.min(.65,h/350)),hy=b-h*.3;front+=`<g transform="translate(${x-60*sc} ${hy-50*sc}) scale(${sc})"><g class="peek ${dir<0?'r':'l'}" style="--px:${dir*Math.round(h*.2/sc)}px;--pr:${dir*14}deg;transform-origin:60px 100px"><use href="#r0"/><use href="#re"/></g></g>`+tree;}
   else t+=tree;}
  t+=front;
  el=document.createElement('div');el.id='forest';el.setAttribute('aria-hidden','true');el.innerHTML=`<svg xmlns="${NSs}" width="${W}" height="${H}">${t}</svg>`;document.body.prepend(el);}
-let ft;addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(draw,150)});draw();})();
+let ft;addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(draw,150)});draw();
+/* the raccoon shifts between the two sides: every 6–11 s it peeks out from a random side */
+function peekOnce(){const ps=[...document.querySelectorAll('#forest .peek')];if(!ps.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const p=ps[Math.floor(Math.random()*ps.length)];p.classList.remove('go');void p.getBoundingClientRect();p.classList.add('go');}
+(function loop(){setTimeout(()=>{peekOnce();loop();},6000+Math.random()*5000);})();setTimeout(peekOnce,1500);})();
 /* typography: keep short words (prepositions, conjunctions, numbers) on the same line as the next word, and never start a line with a dash */
 const nb=x=>typeof x!=='string'?x:x.replace(/(?<=^|[\s(«"])([A-Za-zА-Яа-яЁё]{1,2}|\d+(?:[–-]\d+)?|\$\d+)\s+(?=[^\s<])/g,'$1 ').replace(/\s+([—–])\s/g,' $1 ').replace(/(\d)([–-])(\d)/g,'$1⁠$2⁠$3');
 const nbAll=o=>{for(const k in o){const v=o[k];if(typeof v==='string')o[k]=nb(v);else if(v&&typeof v==='object')nbAll(v);}};nbAll(T);
@@ -368,8 +382,21 @@ tg.onclick=()=>choose(!tg.classList.contains('on'));optYou.onclick=()=>choose(fa
 
 /* form */
 const WA='971585043060';
+/* hidden filter: rude words (EN/RU, incl. simple disguises like 3=e, 0=o, f.u.c.k) are not sent; the person only sees a polite "please rephrase" */
+const RUDE_WORD=/(^|[^a-zа-я])(fuck|motherf|shit|bitch|cunt|asshole|bastard|whore|slut|fag|nigg|retard|idiot|moron|dumbass|wank|twat|prick|хуй|хуе|хуя|хули|нахуй|похуй|охуе|пизд|распизд|спизд|ебан|ебат|ебал|ебл|ебу|заеб|выеб|наеб|отъеб|уеб|долбо|бля|сука|суки|сучк|мудак|мудил|пидор|пидар|педик|гандон|шлюх|залуп|дроч|мраз|тварь|чмо|дебил|идиот|урод|говн)/;
+
+function isRude(s){let t=s.toLowerCase().replace(/ё/g,'е').replace(/[0@4]/g,m=>({'0':'o','@':'a','4':'a'}[m])).replace(/3/g,'e').replace(/[1!]/g,'i').replace(/\$/g,'s').replace(/(.)\1{2,}/g,'$1$1');
+ const cyr=t.replace(/[aeopcxykmtbhi]/g,m=>({a:'а',e:'е',o:'о',p:'р',c:'с',x:'х',y:'у',k:'к',m:'м',t:'т',b:'в',h:'н',i:'и'}[m]));
+ /* glue letters written one by one with spaces or dots ("f.u.c.k", "х у й") back into a word */
+ const glue=x=>x.replace(/(?:[a-zа-я][^a-zа-я]+){2,}[a-zа-я](?![a-zа-я])/g,m=>m.replace(/[^a-zа-я]/g,''));
+ return [t,cyr].some(x=>RUDE_WORD.test(x)||RUDE_WORD.test(glue(x)));}
+const fmsg=document.getElementById('fmsg'),mcount=document.getElementById('mcount'),ferr=document.getElementById('ferr');
+fmsg.addEventListener('input',()=>{mcount.textContent=fmsg.value.length+'/100';ferr.textContent='';});
 document.getElementById('lead').onsubmit=e=>{e.preventDefault();const f=e.target;
-const msg=T[L].waMsg(f.elements['name'].value.trim(),f.elements['contact'].value.trim(),plan.selectedOptions[0].textContent);
+if(f.elements['website'].value)return; /* bot trap: real people never see this field */
+const n=f.elements['name'].value.trim(),c=f.elements['contact'].value.trim(),m=fmsg.value.trim().slice(0,100);
+if(isRude(n+' '+c+' '+m)){ferr.textContent=T[L].ferr;return;}ferr.textContent='';
+const msg=T[L].waMsg(n,c,T[L][plan.value==='self'?'optSelf':'optRac'],m);
 const url=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
 window.open(url,'_blank','noopener');document.getElementById('waAgain').href=url;
 f.style.display='none';document.getElementById('thanks').style.display='block';};
