@@ -197,6 +197,18 @@ footer{max-width:1280px;margin:0 auto;padding:4px 32px 28px;font-family:'JetBrai
 @media (prefers-reduced-motion:reduce){.paw,.stamp,.cert,.zz,.breathe,.read,.page,.tassel{animation:none}.paw,.zz{opacity:1}}
 @media (max-width:900px){.wrap{grid-template-columns:1fr;padding:20px 16px 24px}.span2,.span3{grid-column:auto}.guide{grid-row:auto}.faq,.who{grid-template-columns:1fr}.faq{height:auto}.qs{max-height:360px}#optYou{border-left:none;border-top:1px solid var(--line)}.nav{padding:0 16px}h1{font-size:clamp(25px,7.6vw,34px);overflow-wrap:normal;hyphens:manual;-webkit-hyphens:manual}h1 .hl{white-space:nowrap}.hero .b{padding:22px 18px 24px}#rpane{display:none}.msteps{display:block}.kc{grid-template-columns:1fr}.kl{border-right:none;border-bottom:1px solid var(--line);padding:18px 20px}.kr{padding:66px 16px 34px}.kpeek{right:-8px}.kpaper{padding:16px 16px 14px}.ktot b{font-size:26px;margin-left:auto}.koth{grid-template-columns:1fr}.faq .p{border-left:none;border-top:1px solid var(--line)}}
 @media (max-width:340px){h1 .hl{white-space:normal}}
+/* tablet held upright (700-900 px): layout B - headline full width, Ask Raccoon with raccoon left + form right,
+   raccoons side by side, paw route, calculator and FAQ in two columns */
+@media (min-width:700px) and (max-width:900px){
+ .wrap{padding:24px 24px 28px;gap:20px}.nav{padding:0 24px}
+ h1{font-size:40px}.hero .b{padding:26px 26px 28px}
+ .guide{display:grid;grid-template-columns:1fr 1.15fr;grid-template-rows:auto 1fr}.guide>.t{grid-column:span 2}
+ .guide .p{border-right:1px solid var(--line)}.guide .b{justify-content:center}
+ .who{grid-template-columns:1fr 1fr}#optYou{border-top:none;border-left:1px solid var(--line)}
+ #rpane{display:flex}.msteps{display:none}
+ .kc{grid-template-columns:1.1fr 1fr}.kl{border-bottom:none;border-right:1px solid var(--line);padding:22px 20px}.kr{padding:66px 20px 30px}.kpeek{right:-30px}
+ .faq{grid-template-columns:1.1fr 1fr;height:460px}.qs{max-height:none}.faq .p{border-top:none;border-left:1px solid var(--line)}.boxr{width:200px}
+}
 </style>
 </head>
 <body>
@@ -448,7 +460,7 @@ pane.addEventListener('click',closeStep);document.addEventListener('keydown',e=>
 /* faq */
 const qs=document.getElementById('qs'),ans=document.getElementById('ans'),boxr=document.getElementById('boxr');
 /* phones: the FAQ list shows exactly 3 questions (the 4th peeks out, the rest scroll) and the whole FAQ box fits one screen */
-const isPhone=()=>matchMedia('(max-width:900px)').matches;
+const isPhone=()=>matchMedia('(max-width:699px)').matches;
 function sizeFaq(){const qsEl=document.getElementById('qs'),fp=document.getElementById('fpane');
  if(!isPhone()){qsEl.style.maxHeight='';fp.style.minHeight='';fp.style.height='';return;}
  const qq=[...qsEl.querySelectorAll('.q')];if(qq.length<4)return;const cs=getComputedStyle(qsEl);
@@ -460,7 +472,7 @@ function fitAns(){if(!isPhone())return;const fp=document.getElementById('fpane')
  const need=a.offsetTop+a.offsetHeight+12+bx.getBoundingClientRect().height+16*sc;fp.style.height=Math.round(Math.max(+fp.dataset.base||380,need))+'px';}
 let fzT;addEventListener('resize',()=>{clearTimeout(fzT);fzT=setTimeout(()=>{buildFaq();},150)});
 function buildFaq(){qs.innerHTML='';boxr.classList.remove('up');ans.innerHTML=`<h4>${T[L].ansH}</h4><div>${isPhone()?T[L].ansPm:T[L].ansP}</div>`;
-T[L].faq.forEach(([q,a],i)=>{const b=document.createElement('button');b.className='q';b.innerHTML=`${i===0?`<mark>${q}</mark>`:q}<span>+</span>`;b.onclick=()=>{qs.querySelectorAll('.q').forEach(x=>x.classList.toggle('on',x===b));boxr.classList.remove('up');void boxr.offsetWidth;boxr.classList.add('up');ans.classList.remove('pop');void ans.offsetWidth;ans.classList.add('pop');ans.innerHTML=`<h4>${T[L].wow[i%T[L].wow.length]}</h4><div>${a}</div>`;fitAns();if(window.matchMedia('(max-width:900px)').matches)document.getElementById('fpane').scrollIntoView({behavior:'smooth',block:'nearest'});};qs.append(b);});sizeFaq();}
+T[L].faq.forEach(([q,a],i)=>{const b=document.createElement('button');b.className='q';b.innerHTML=`${i===0?`<mark>${q}</mark>`:q}<span>+</span>`;b.onclick=()=>{qs.querySelectorAll('.q').forEach(x=>x.classList.toggle('on',x===b));boxr.classList.remove('up');void boxr.offsetWidth;boxr.classList.add('up');ans.classList.remove('pop');void ans.offsetWidth;ans.classList.add('pop');ans.innerHTML=`<h4>${T[L].wow[i%T[L].wow.length]}</h4><div>${a}</div>`;fitAns();if(isPhone())document.getElementById('fpane').scrollIntoView({behavior:'smooth',block:'nearest'});};qs.append(b);});sizeFaq();}
 
 /* language */
 /* phone version of the route: every step visible as a list */
