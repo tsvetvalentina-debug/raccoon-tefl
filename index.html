@@ -63,6 +63,7 @@ input:focus,select:focus{outline:2px solid var(--ac);outline-offset:1px}
 .who{display:grid;grid-template-columns:1fr 1fr;flex:1}
 .opt{display:flex;flex-direction:column;cursor:pointer;transition:opacity .3s;border:none;background:none;padding:0;font:inherit;color:inherit;text-align:left}
 #optRacBtn{order:-1}
+#who > .t{padding-top:6.5px;padding-bottom:6.5px}
 #optYou{border-left:1px solid var(--line)}
 .opt .b{min-height:132px}
 .opt h3{margin:0 0 4px;font-size:18px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -98,6 +99,10 @@ input:focus,select:focus{outline:2px solid var(--ac);outline-offset:1px}
 #forest .peek{--fur:#FF6A1A;--fur2:#D9540F;transform-box:view-box;animation:fpeek 9s ease-in-out infinite}
 @keyframes fpeek{0%,50%{transform:translateX(0) rotate(0)}58%,82%{transform:translateX(var(--px)) rotate(var(--pr))}64%{transform:translateX(var(--px)) rotate(calc(var(--pr) * .4))}90%,100%{transform:translateX(0) rotate(0)}}
 @media (prefers-reduced-motion:reduce){#forest .sway{animation:none}#forest .peek{animation:none;transform:translateX(var(--px)) rotate(var(--pr))}}
+/* typography: balanced headlines, no single word left alone on the last line */
+h1,.opt h3,.ktitle{text-wrap:balance}
+.hero p,.opt .b div,.bub div,.ans div,.msteps p,.knote,.say{text-wrap:pretty}
+.knote a{white-space:nowrap}
 /* price calculator */
 .kc{display:grid;grid-template-columns:1.1fr 1fr;flex:1}
 .kl{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:22px 20px;border-right:1px solid var(--line)}
@@ -330,7 +335,7 @@ kNote:d=>`Based on theteflacademy.com prices as of ${d}. They change with sales.
 Object.assign(T.ru,{calcTag:'сколько стоит с енотом?',calc1:'1. Выберите курс',calc2:'2. Кто проходит?',segRac:'Енот всё сделает',segSelf:'Учусь сам(а)',othPrice:'Цена курса, ₽',othHours:'Часов в курсе',
 kNames:{l3:'Online Level 3 TEFL Certificate (120 ч)',l5:'Online Level 5 TEFL Diploma (168 ч)',oth:'Другой курс'},kRec:'енот советует',kH:'ч',kYour:'ваша цена',
 kBill:'счёт от енота',kCourse:'Курс',kCourseTTA:'Курс (The TEFL Academy)',kFee:'Покупка и прохождение за вас',kTotal:'Итого',kEnter:'Введите цену курса',
-kNote:d=>`По ценам theteflacademy.com на ${d} — они меняются во время распродаж.`,kRate:r=>`Курс: $1 = ${r} ₽, обновляется ежедневно (<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>).`,kNoteOth:'По цене курса, которую вы указали.',kCta:'Спросить енота',kLoc:'ru-RU'});
+kNote:d=>`По ценам theteflacademy.com на ${d} — они меняются во время распродаж.`,kRate:r=>`Курс: $1 = ${r} ₽, обновляется ежедневно <span style="white-space:nowrap">(<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>).</span>`,kNoteOth:'По цене курса, которую вы указали.',kCta:'Спросить енота',kLoc:'ru-RU'});
 /* forest: flat swaying trees in the free side margins (only when the screen is wider than the page) */
 (function(){const NSs='http://www.w3.org/2000/svg';
 const pine=(x,b,h,c,d)=>{const w=h*.52;return `<g class="sway" style="animation-delay:${d}s"><rect x="${x-h*.035}" y="${b-h*.16}" width="${h*.07}" height="${h*.16}" fill="#9C9A93"/><polygon points="${x},${b-h} ${x+w*.38},${b-h*.62} ${x-w*.38},${b-h*.62}" fill="${c}"/><polygon points="${x},${b-h*.8} ${x+w*.46},${b-h*.36} ${x-w*.46},${b-h*.36}" fill="${c}"/><polygon points="${x},${b-h*.56} ${x+w*.54},${b-h*.12} ${x-w*.54},${b-h*.12}" fill="${c}"/></g>`;};
@@ -348,7 +353,7 @@ let el=null;function draw(){const W=innerWidth,H=innerHeight,side=(W-1280)/2;
  el=document.createElement('div');el.id='forest';el.setAttribute('aria-hidden','true');el.innerHTML=`<svg xmlns="${NSs}" width="${W}" height="${H}">${t}</svg>`;document.body.prepend(el);}
 let ft;addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(draw,150)});draw();})();
 /* typography: keep short words (prepositions, conjunctions, numbers) on the same line as the next word, and never start a line with a dash */
-const nb=x=>typeof x!=='string'?x:x.replace(/(?<=^|[\s(«"])([A-Za-zА-Яа-яЁё]{1,2}|\d+(?:[–-]\d+)?|\$\d+)\s+(?=[^\s<])/g,'$1 ').replace(/\s+([—–])\s/g,' $1 ');
+const nb=x=>typeof x!=='string'?x:x.replace(/(?<=^|[\s(«"])([A-Za-zА-Яа-яЁё]{1,2}|\d+(?:[–-]\d+)?|\$\d+)\s+(?=[^\s<])/g,'$1 ').replace(/\s+([—–])\s/g,' $1 ').replace(/(\d)([–-])(\d)/g,'$1⁠$2⁠$3');
 const nbAll=o=>{for(const k in o){const v=o[k];if(typeof v==='string')o[k]=nb(v);else if(v&&typeof v==='object')nbAll(v);}};nbAll(T);
 let L='en';
 
