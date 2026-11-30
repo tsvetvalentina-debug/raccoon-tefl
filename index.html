@@ -362,10 +362,10 @@ let el=null;function draw(){const W=innerWidth,H=innerHeight,side=(W-1280)/2;
  t+=front;
  el=document.createElement('div');el.id='forest';el.setAttribute('aria-hidden','true');el.innerHTML=`<svg xmlns="${NSs}" width="${W}" height="${H}">${t}</svg>`;document.body.prepend(el);}
 let ft;addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(draw,150)});draw();
-/* the raccoon shifts between the two sides: every 6–11 s it peeks out from a random side */
+/* the raccoon shifts between the two sides: now and then (every 15–45 s) it peeks out from a random side and stays out for 3–8 s */
 function peekOnce(){const ps=[...document.querySelectorAll('#forest .peek')];if(!ps.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const p=ps[Math.floor(Math.random()*ps.length)];p.classList.remove('go');void p.getBoundingClientRect();p.classList.add('go');}
-(function loop(){setTimeout(()=>{peekOnce();loop();},6000+Math.random()*5000);})();setTimeout(peekOnce,1500);})();
+ const p=ps[Math.floor(Math.random()*ps.length)];p.classList.remove('go');void p.getBoundingClientRect();p.style.animationDuration=(3+Math.random()*5).toFixed(1)+'s';p.classList.add('go');}
+(function loop(first){setTimeout(()=>{peekOnce();loop(false);},first?5000+Math.random()*10000:15000+Math.random()*30000);})(true);})();
 /* typography: keep short words (prepositions, conjunctions, numbers) on the same line as the next word, and never start a line with a dash */
 const nb=x=>typeof x!=='string'?x:x.replace(/(?<=^|[\s(«"])([A-Za-zА-Яа-яЁё]{1,2}|\d+(?:[–-]\d+)?|\$\d+)\s+(?=[^\s<])/g,'$1 ').replace(/\s+([—–])\s/g,' $1 ').replace(/(\d)([–-])(\d)/g,'$1⁠$2⁠$3');
 const nbAll=o=>{for(const k in o){const v=o[k];if(typeof v==='string')o[k]=nb(v);else if(v&&typeof v==='object')nbAll(v);}};nbAll(T);
