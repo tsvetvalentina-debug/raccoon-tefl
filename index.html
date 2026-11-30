@@ -321,9 +321,9 @@ tg.setAttribute('aria-label',t.toggle);rte.setAttribute('aria-label',t.routeAria
 pg.querySelectorAll('.hit').forEach((g,i)=>g.setAttribute('aria-label',`${t.step} ${i+1}: ${t.steps[i][0]}`));
 closeStep();buildFaq();buildMobileSteps();
 document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
-try{localStorage.setItem('lang',l)}catch(e){}}
+try{localStorage.setItem('raccoonTeflLang',l)}catch(e){}}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
-let saved='en';try{saved=localStorage.getItem('lang')||'en'}catch(e){}
+let saved='en';try{saved=localStorage.getItem('raccoonTeflLang')||'en'}catch(e){}
 setLang(saved==='ru'?'ru':'en');
 </script>
 </body>
