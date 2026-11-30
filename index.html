@@ -184,6 +184,8 @@ svg.paused.s7 .stamp{opacity:1}
 .q mark{background:var(--ac);color:var(--ink);font-weight:600;padding:2px 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.q.on span{transform:rotate(45deg);color:var(--ac)}
 .faq .p{border-left:1px solid var(--line);min-height:460px;flex-direction:column;justify-content:flex-end;padding-bottom:0}
 .boxr{overflow:visible;display:block}
+@media (max-width:900px){.boxr{width:190px;height:auto}.ans{font-size:13px;line-height:1.45;padding:10px 14px 12px;left:14px;right:14px;top:14px}.ans h4{font-size:21px}}
+@media (max-width:900px) and (max-height:800px){.boxr{width:150px}}
 .boxr .hd{transition:transform .55s cubic-bezier(.34,1.5,.64,1);transform:translateY(60px)}
 .boxr.up .hd,.boxr:hover .hd{transform:translateY(-24px)}
 .ans{position:absolute;top:22px;left:22px;right:22px;background:#fff;border:2.5px solid var(--ink);border-radius:22px;padding:12px 16px 14px;box-shadow:4px 4px 0 var(--ink);font-size:14px;line-height:1.5;z-index:2}
@@ -304,7 +306,7 @@ askTag:'ask Raccoon',psst:'Psst! I know a shortcut.',fName:'Name',fContact:'Tele
 waMsg:(n,c,p,m)=>`Hi Raccoon TEFL! I'd like a TEFL / TESOL certificate.\nName: ${n}\nContact: ${c}\nPlan: ${p}`+(m?`\nMessage: ${m}`:''),
 whoTag:'who takes the course?',toggle:'Switch who takes the course',youH:'You do',youP:'Raccoon naps while you study at your own pace. Course access for 6 months.',racH:'Raccoon does it',racP:'Raccoon takes the course for you. Certificate in 3–14 days, depending on the course. No studying needed.',selected:'selected',
 routeTag:"Raccoon's route",rhint:"Click a paw and I'll tell you everything",routeAria:'Raccoon route, 6 clickable steps',step:'Step',close:'Close',
-faqTag:'Raccoon answers',ansH:'Ask me anything!',ansP:"Pick a question on the left and I'll pop out of the box with the answer.",
+faqTag:'Raccoon answers',ansH:'Ask me anything!',ansP:"Pick a question on the left and I'll pop out of the box with the answer.",ansPm:"Pick a question above and I'll pop out of the box with the answer.",
 steps:[['Request','Message Raccoon, and he will reply within one working day.'],['Free consultation','Raccoon will suggest a 120 or 168-hour course to fit your goal and budget.'],['Contract','An official contract, so everything is on paper.'],['Payment','The course is paid in full, Raccoon\'s work is a 50% prepayment. Cash in paws, and Raccoon is on it!'],['The course','Study on the centre platform, or let Raccoon take it for you.'],['Certificate','Your e-certificate from Raccoon in 3–14 days, depending on the course, or as soon as you finish the course yourself. A paper copy can be shipped to any country.']],
 faq:[
 ['What does Raccoon recommend?','My pick is the Level 5 TEFL from The TEFL Academy: 168 hours, regulated by Ofqual (awarded by Qualifi) with a DEAC-approved curriculum. Not as short as 120 hours, not as long as the longest courses, and the same level as CELTA.'],
@@ -325,7 +327,7 @@ askTag:'спросите енота',psst:'Пс-с! Я знаю короткий
 waMsg:(n,c,p,m)=>`Здравствуйте, Raccoon TEFL! Хочу сертификат TEFL / TESOL.\nИмя: ${n}\nКонтакт: ${c}\nФормат: ${p}`+(m?`\nСообщение: ${m}`:''),
 whoTag:'кто проходит курс?',toggle:'Переключить, кто проходит курс',youH:'Вы сами',youP:'Енот спит, а вы учитесь в своём темпе. Доступ к курсу на 6 месяцев.',racH:'Енот всё сделает',racP:'Енот проходит курс за вас. Сертификат за 3–14 дней в зависимости от курса. Учиться не нужно.',selected:'выбрано',
 routeTag:'путь енота',rhint:'Нажмите на лапку — всё расскажу',routeAria:'Путь енота, 6 шагов',step:'Шаг',close:'Закрыть',
-faqTag:'енот отвечает',ansH:'Спрашивайте!',ansP:'Выберите вопрос слева — я выскочу из коробки с ответом.',
+faqTag:'енот отвечает',ansH:'Спрашивайте!',ansP:'Выберите вопрос слева — я выскочу из коробки с ответом.',ansPm:'Выберите вопрос выше — я выскочу из коробки с ответом.',
 steps:[['Заявка','Напишите еноту — он ответит в течение рабочего дня.'],['Бесплатная консультация','Енот подскажет курс на 120 или 168 часов под вашу цель и бюджет.'],['Договор','Официальный договор — всё на бумаге.'],['Оплата','Курс оплачиваете полностью, а работу енота — по предоплате 50%. Денежки в лапки — и енот уже в деле!'],['Курс','Учитесь на платформе центра или доверьте курс еноту.'],['Сертификат','Электронный сертификат от енота — за 3–14 дней в зависимости от курса или сразу, как пройдёте курс сами. Бумажную копию можно отправить в любую страну.']],
 faq:[
 ['Что советует енот?','Мой выбор — TEFL Level 5 от The TEFL Academy: 168 часов, регулируется Ofqual (выдаёт Qualifi), программа одобрена DEAC. Не так мало, как 120 часов, и не так долго, как самые длинные курсы, а по уровню равен CELTA.'],
@@ -442,8 +444,20 @@ pane.addEventListener('click',closeStep);document.addEventListener('keydown',e=>
 
 /* faq */
 const qs=document.getElementById('qs'),ans=document.getElementById('ans'),boxr=document.getElementById('boxr');
-function buildFaq(){qs.innerHTML='';boxr.classList.remove('up');ans.innerHTML=`<h4>${T[L].ansH}</h4><div>${T[L].ansP}</div>`;
-T[L].faq.forEach(([q,a],i)=>{const b=document.createElement('button');b.className='q';b.innerHTML=`${i===0?`<mark>${q}</mark>`:q}<span>+</span>`;b.onclick=()=>{qs.querySelectorAll('.q').forEach(x=>x.classList.toggle('on',x===b));boxr.classList.remove('up');void boxr.offsetWidth;boxr.classList.add('up');ans.classList.remove('pop');void ans.offsetWidth;ans.classList.add('pop');ans.innerHTML=`<h4>${T[L].wow[i%T[L].wow.length]}</h4><div>${a}</div>`;if(window.matchMedia('(max-width:900px)').matches)document.getElementById('fpane').scrollIntoView({behavior:'smooth',block:'nearest'});};qs.append(b);});}
+/* phones: the FAQ list shows exactly 3 questions (the 4th peeks out, the rest scroll) and the whole FAQ box fits one screen */
+const isPhone=()=>matchMedia('(max-width:900px)').matches;
+function sizeFaq(){const qsEl=document.getElementById('qs'),fp=document.getElementById('fpane');
+ if(!isPhone()){qsEl.style.maxHeight='';fp.style.minHeight='';fp.style.height='';return;}
+ const qq=[...qsEl.querySelectorAll('.q')];if(qq.length<4)return;const cs=getComputedStyle(qsEl);
+ const h=parseFloat(cs.paddingTop)+qq.slice(0,3).reduce((t,q)=>t+q.getBoundingClientRect().height,0)+18;qsEl.style.maxHeight=Math.round(h)+'px';
+ const bar=document.querySelector('header').getBoundingClientRect().height,title=document.querySelector('#faq > .t').getBoundingClientRect().height;
+ fp.dataset.base=Math.max(330,Math.min(460,innerHeight-bar-title-h-8));fp.style.minHeight='0';fitAns();}
+/* phones: if an answer is long, the answer area grows just enough so the bubble never covers the raccoon */
+function fitAns(){if(!isPhone())return;const fp=document.getElementById('fpane'),a=document.getElementById('ans'),bx=document.getElementById('boxr');const sc=bx.getBoundingClientRect().width/120;
+ const need=a.offsetTop+a.offsetHeight+12+bx.getBoundingClientRect().height+16*sc;fp.style.height=Math.round(Math.max(+fp.dataset.base||380,need))+'px';}
+let fzT;addEventListener('resize',()=>{clearTimeout(fzT);fzT=setTimeout(()=>{buildFaq();},150)});
+function buildFaq(){qs.innerHTML='';boxr.classList.remove('up');ans.innerHTML=`<h4>${T[L].ansH}</h4><div>${isPhone()?T[L].ansPm:T[L].ansP}</div>`;
+T[L].faq.forEach(([q,a],i)=>{const b=document.createElement('button');b.className='q';b.innerHTML=`${i===0?`<mark>${q}</mark>`:q}<span>+</span>`;b.onclick=()=>{qs.querySelectorAll('.q').forEach(x=>x.classList.toggle('on',x===b));boxr.classList.remove('up');void boxr.offsetWidth;boxr.classList.add('up');ans.classList.remove('pop');void ans.offsetWidth;ans.classList.add('pop');ans.innerHTML=`<h4>${T[L].wow[i%T[L].wow.length]}</h4><div>${a}</div>`;fitAns();if(window.matchMedia('(max-width:900px)').matches)document.getElementById('fpane').scrollIntoView({behavior:'smooth',block:'nearest'});};qs.append(b);});sizeFaq();}
 
 /* language */
 /* phone version of the route: every step visible as a list */
