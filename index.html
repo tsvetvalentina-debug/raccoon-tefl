@@ -95,7 +95,7 @@ input:focus,select:focus{outline:2px solid var(--ac);outline-offset:1px}
 #forest{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 #forest .sway{transform-box:fill-box;transform-origin:50% 100%;animation:fsway 6s ease-in-out infinite alternate}
 @keyframes fsway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
-#forest .peek{transform-box:view-box;animation:fpeek 9s ease-in-out infinite}
+#forest .peek{--fur:#FF6A1A;--fur2:#D9540F;transform-box:view-box;animation:fpeek 9s ease-in-out infinite}
 @keyframes fpeek{0%,50%{transform:translateX(0) rotate(0)}58%,82%{transform:translateX(var(--px)) rotate(var(--pr))}64%{transform:translateX(var(--px)) rotate(calc(var(--pr) * .4))}90%,100%{transform:translateX(0) rotate(0)}}
 @media (prefers-reduced-motion:reduce){#forest .sway{animation:none}#forest .peek{animation:none;transform:translateX(var(--px)) rotate(var(--pr))}}
 /* price calculator */
@@ -342,7 +342,7 @@ let el=null;function draw(){const W=innerWidth,H=innerHeight,side=(W-1280)/2;
     that pine and the raccoon are drawn last, so they stand in front of the other trees */
  let k=Math.floor(n/2);if(k%3===1)k++;let front='';
  for(const [sx,dir] of [[0,1],[W,-1]])for(let i=0;i<n;i++){const x=sx+dir*(20+i*(side+40)/(n+.5)),h=Math.min(H*.42,180+((i*73)%120)),b=H+8-((i*37)%30),tree=(i%3===1?round:pine)(x,b,h,cols[i%3],-(i*0.9));
-  if(dir<0&&i===k&&side>=200){const sc=Math.max(.7,Math.min(1,h/230)),hy=b-h*.36;front=`<g transform="translate(${x-60*sc} ${hy-50*sc}) scale(${sc})"><g class="peek" style="--px:${-Math.round(h*.24/sc)}px;--pr:-14deg;transform-origin:60px 100px"><use href="#r0"/><use href="#re"/></g></g>`+tree;}
+  if(dir<0&&i===k&&side>=200){const sc=Math.max(.45,Math.min(.65,h/350)),hy=b-h*.3;front=`<g transform="translate(${x-60*sc} ${hy-50*sc}) scale(${sc})"><g class="peek" style="--px:${-Math.round(h*.2/sc)}px;--pr:-14deg;transform-origin:60px 100px"><use href="#r0"/><use href="#re"/></g></g>`+tree;}
   else t+=tree;}
  t+=front;
  el=document.createElement('div');el.id='forest';el.setAttribute('aria-hidden','true');el.innerHTML=`<svg xmlns="${NSs}" width="${W}" height="${H}">${t}</svg>`;document.body.prepend(el);}
