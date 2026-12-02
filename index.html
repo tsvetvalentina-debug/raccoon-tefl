@@ -211,6 +211,8 @@ footer{max-width:1280px;margin:0 auto;padding:4px 32px 28px;font-family:'JetBrai
 }
 /* phones: headline, who takes the course, route, then the contact form, calculator, FAQ */
 @media (max-width:699px){.hero{order:1}#who{order:2}#route{order:3}.guide{order:4}#calc{order:5}#faq{order:6}}
+/* phones: 'who takes the course' shows only the chosen option (studying raccoon by default); the switch shows the other one */
+@media (max-width:699px){.who{grid-template-columns:1fr}.who .opt:not(.on){display:none}#optYou{border:none}.opt .b{min-height:0;padding:14px 16px 12px}.opt .p{min-height:0;padding:10px 0 12px}.opt .tag{display:none}#optRacBtn svg{width:118px}#optYou svg{width:118px}}
 </style>
 </head>
 <body>
