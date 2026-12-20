@@ -550,7 +550,7 @@ function buildMobileSteps(){const ol=document.getElementById('msteps');ol.innerH
 T[L].steps.forEach(([h,p],i)=>{const li=document.createElement('li');const last=i===T[L].steps.length-1;
 li.innerHTML=`<span class="mp" aria-hidden="true"><svg viewBox="-8 -9 16 18">${last?'<path d="M-5 0 l3.5 3.5 L5 -4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>':'<use href="#rp"/>'}</svg></span><div><h4>${h}${last?'!':''}</h4><p>${p}</p></div>`;ol.append(li);});}
 const mq=window.matchMedia('(max-width:900px)');
-/* price calculator: course price shown = the school's price + KUP (20% since 2026-12-21, was 25%); Raccoon adds a flat fee for the course length
+/* price calculator: course price shown = the school's price + markup KUP(): 20% when Raccoon does it, 40% when the person studies themself (no fee then; since 2026-12-21); Raccoon adds a flat fee for the course length
    ($100 for 120 h, $150 for 150 h and longer). Three schools: Budget / Best value / Premium cards.
    EN shows dollars; RU shows rubles at the daily USD->RUB rate, every amount rounded UP to the next 100 rubles.
    Prices: prices.json (l3/l5 = The TEFL Academy; wta120, wta5, glt120, glt150, glt250), set by hand - the schools block automatic reads */
@@ -566,8 +566,8 @@ const fromUsd=v=>isRub()?up100(v*rate()):Math.round(v);
 const money=v=>isRub()?v.toLocaleString('ru-RU')+' ₽':'$'+v.toLocaleString('en-US');
 const kPrice=k=>PR[KC[k].pk]>0?PR[KC[k].pk]:0;
 const kPaws=n=>`<span class="kpaws" role="img" aria-label="${T[L].kQual(n)}">`+[1,2,3].map(i=>`<svg viewBox="-8 -9 16 18" aria-hidden="true"><use href="#rp" style="color:${i<=n?'#161616':'#c4c4c0'}"/></svg>`).join('')+'</span>';
-const KUP=1.2;
-const kTotal=k=>fromUsd(kPrice(k)*KUP)+(kWho==='self'?0:fromUsd(kFee(KC[k].h)));
+const KUP=()=>kWho==='self'?1.4:1.2;
+const kTotal=k=>fromUsd(kPrice(k)*KUP())+(kWho==='self'?0:fromUsd(kFee(KC[k].h)));
 function kChip(k){const t=T[L],b=document.createElement('button');b.type='button';b.className='kchip';b.dataset.k=k;b.setAttribute('role','radio');
 b.innerHTML=k==='oth'?`<span class="kn">${t.kNames.oth}</span>`:`<span class="kn">${t.kNames[k]}${KC[k].rec?`<span class="krec">${t.kRec}</span>`:''}</span><small>${KC[k].h} ${t.kH}</small>`;
 b.onclick=()=>{kSel=k;renderCalc();if(k==='oth')othP.focus({preventScroll:true});};return b;}
@@ -602,7 +602,7 @@ if(oth)kq.innerHTML='';else{const s=kSchOf(kSel),x=t.kSch[s],rg=kRegOf(kSel);kq.
 const p=oth?parseFloat(othP.value):kPrice(kSel),ok=p>0&&isFinite(p),fee=oth?OFEE[oH]:kFee(KC[kSel].h);
 const name=oth?(self?t.kNames.oth:`${t.kNames.oth} · ${oH} ${t.kH}`):`${t.kNames[kSel]} · ${KC[kSel].h} ${t.kH}<br>${t.kSch[kSchOf(kSel)].n}`;
 /* "another course": the visitor types the price in the page currency */
-const cp=oth?(isRub()?up100(p*KUP):Math.round(p*KUP)):fromUsd(p*KUP),extra=self?0:fromUsd(fee),total=cp+extra;
+const cp=oth?(isRub()?up100(p*KUP()):Math.round(p*KUP())):fromUsd(p*KUP()),extra=self?0:fromUsd(fee),total=cp+extra;
 const d=new Date((PR.updated||'2026-12-21')+'T12:00:00').toLocaleDateString(t.kLoc,{day:'numeric',month:'short',year:'numeric'});
 const fx=isRub()?t.kRate(rate().toFixed(2).replace('.',',')):'';
 kbill.innerHTML=`<div class="ktitle">${t.kBill}</div><div class="kmeta"><span class="khd">${nb(name)}</span></div>`+(ok?`<div class="kline"><span>${t.kCourse}</span><span>${money(cp)}</span></div>`+(self?'':`<div class="kline"><span>${t.kFee}</span><span>${money(extra)}</span></div>`)+
