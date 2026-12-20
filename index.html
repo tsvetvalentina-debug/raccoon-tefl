@@ -145,6 +145,26 @@ h1,.opt h3,.ktitle{text-wrap:balance}
 .ktot b{font-family:Onest,sans-serif;font-weight:600;font-size:30px;letter-spacing:0;text-transform:none;background:var(--ac);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:2px 10px;line-height:1.1;transform:rotate(1.5deg);white-space:nowrap}
 .knote{font-size:10.5px;color:#5f5e5a;margin-top:14px;line-height:1.5}
 .kpaper .btn{margin-top:16px;width:100%;justify-content:center}
+/* three schools: Budget / Best value / Premium cards above the bill */
+.ktw{padding:20px 20px 22px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.ktiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ktier{border:1.5px solid var(--ink);background:#fff;display:flex;flex-direction:column;min-width:0}
+.ktier.top{box-shadow:4px 4px 0 var(--ac)}
+.ktier .kth{padding:12px 14px;border-bottom:1px solid var(--line)}
+.ktier .kth h3{margin:2px 0 6px;font-size:18px;font-weight:600;line-height:1.25}
+.ktier .kb{padding:12px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ktier .kb p{margin:0 0 2px;font-size:14px;text-wrap:pretty}
+.ktier .kchip{min-height:54px;width:100%}
+.kclass{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#5f5e5a}
+.ktag{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.04em;border:1.5px solid var(--ink);padding:1px 6px;background:#fff;white-space:nowrap;display:inline-block}
+.ktag.reg{background:var(--ink);color:#fff}
+.kpaws{display:inline-flex;gap:3px;vertical-align:middle;margin-left:4px}.kpaws svg{width:15px;height:15px}
+.kq{border:1.5px dashed var(--ink);background:var(--pane);padding:12px 14px;font-size:14px}
+.kq:empty{display:none}
+.kq h4{margin:0 0 6px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.kq p{margin:0;text-wrap:pretty}
+#kothw .kchip{width:100%}
+.kline span:last-child{white-space:nowrap}
 svg.paused .paw{animation:none;opacity:1}
 svg.paused .num{opacity:1}
 svg.paused .cert{animation:none}
@@ -195,7 +215,7 @@ svg.paused.s7 .stamp{opacity:1}
 .ans.pop{animation:pop .35s cubic-bezier(.34,1.6,.64,1)}
 footer{max-width:1280px;margin:0 auto;padding:4px 32px 28px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#5f5e5a}
 @media (prefers-reduced-motion:reduce){.paw,.stamp,.cert,.zz,.breathe,.read,.page,.tassel{animation:none}.paw,.zz{opacity:1}}
-@media (max-width:900px){.wrap{grid-template-columns:1fr;padding:20px 16px 24px}.span2,.span3{grid-column:auto}.guide{grid-row:auto}.faq,.who{grid-template-columns:1fr}.faq{height:auto}.qs{max-height:360px}#optYou{border-left:none;border-top:1px solid var(--line)}.nav{padding:0 16px}h1{font-size:clamp(25px,7.6vw,34px);overflow-wrap:normal;hyphens:manual;-webkit-hyphens:manual}h1 .hl{white-space:nowrap}.hero .b{padding:22px 18px 24px}#rpane{display:none}.msteps{display:block}.kc{grid-template-columns:1fr}.kl{border-right:none;border-bottom:1px solid var(--line);padding:18px 20px}.kr{padding:66px 16px 34px}.kpeek{right:-8px}.kpaper{padding:16px 16px 14px}.ktot b{font-size:26px;margin-left:auto}.koth{grid-template-columns:1fr}.faq .p{border-left:none;border-top:1px solid var(--line)}}
+@media (max-width:900px){.wrap{grid-template-columns:1fr;padding:20px 16px 24px}.span2,.span3{grid-column:auto}.guide{grid-row:auto}.faq,.who{grid-template-columns:1fr}.faq{height:auto}.qs{max-height:360px}#optYou{border-left:none;border-top:1px solid var(--line)}.nav{padding:0 16px}h1{font-size:clamp(25px,7.6vw,34px);overflow-wrap:normal;hyphens:manual;-webkit-hyphens:manual}h1 .hl{white-space:nowrap}.hero .b{padding:22px 18px 24px}#rpane{display:none}.msteps{display:block}.kc{grid-template-columns:1fr}.kl{border-right:none;border-bottom:1px solid var(--line);padding:18px 20px}.kr{padding:66px 16px 34px}.kpeek{right:-8px}.kpaper{padding:16px 16px 14px}.ktot b{font-size:26px;margin-left:auto}.koth{grid-template-columns:1fr}.ktw{padding:18px 16px 20px}.ktiers{grid-template-columns:1fr}.faq .p{border-left:none;border-top:1px solid var(--line)}}
 @media (max-width:340px){h1 .hl{white-space:normal}}
 /* tablet held upright (700-900 px): layout B - headline full width, Ask Raccoon with raccoon left + form right,
    raccoons side by side, paw route, calculator and FAQ in two columns */
@@ -207,6 +227,7 @@ footer{max-width:1280px;margin:0 auto;padding:4px 32px 28px;font-family:'JetBrai
  .who{grid-template-columns:1fr 1fr}#optYou{border-top:none;border-left:1px solid var(--line)}
  #rpane{display:flex}.msteps{display:none}
  .kc{grid-template-columns:1.1fr 1fr}.kl{border-bottom:none;border-right:1px solid var(--line);padding:22px 20px}.kr{padding:66px 20px 30px}.kpeek{right:-30px}
+ .ktw{padding:20px}.ktiers{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ktier .kth,.ktier .kb{padding:10px 11px}.ktier .kchip{padding:9px 10px;font-size:14px}
  .faq{grid-template-columns:1.1fr 1fr;height:460px}.qs{max-height:none}.faq .p{border-top:none;border-left:1px solid var(--line)}.boxr{width:200px}
 }
 /* phones: headline, who takes the course, route, then the contact form, calculator, FAQ */
@@ -290,10 +311,11 @@ footer{max-width:1280px;margin:0 auto;padding:4px 32px 28px;font-family:'JetBrai
 
 <section class="c span3" id="calc">
 <div class="t mono"><span data-i="calcTag"></span></div>
+<div class="ktw"><p class="klab" data-i="calc1"></p><div class="ktiers" id="kchips" role="radiogroup"></div></div>
 <div class="kc">
 <div class="kl">
-<p class="klab" data-i="calc1"></p>
-<div class="kchips" id="kchips" role="radiogroup"></div>
+<div class="kq" id="kq"></div>
+<div id="kothw"></div>
 <div class="koth" id="koth">
 <label><span data-i="othPrice"></span><span class="kcur"><input id="othP" type="number" inputmode="decimal" min="0" step="1" placeholder="0"></span></label>
 <div class="khrs"><span style="display:block;margin:0 0 6px;font-size:12px;font-weight:500" data-i="othHours"></span><div class="kseg" id="othH" role="radiogroup"><button type="button" data-hr="120">120</button><button type="button" data-hr="150">150</button></div></div>
@@ -371,6 +393,18 @@ Object.assign(T.ru,{calcTag:'сколько стоит с енотом?',calc1:'
 kNames:{l3:'Online Level 3 TEFL Certificate (120 ч)',l5:'Online Level 5 TEFL Diploma (168 ч)',oth:'Другой курс'},kRec:'енот советует',kH:'ч',kYour:'ваша цена',
 kBill:'счёт от енота',kCourse:'Курс',kCourseTTA:'Курс (The TEFL Academy)',kFee:'Покупка и прохождение за вас',kTotal:'Итого',kEnter:'Введите цену курса',
 kNote:d=>`По ценам theteflacademy.com на ${d} — они меняются во время распродаж.`,kRate:r=>`Курс: $1 = ${r} ₽, обновляется ежедневно.<br><span style="white-space:nowrap">(<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>)</span>`,kNoteOth:'По цене курса, которую вы указали.',kCta:'Спросить енота',kLoc:'ru-RU'});
+/* three schools for the calculator (official course names stay in English) */
+const KN={tta3:'Online Level 3 TEFL Certificate',tta5:'Online Level 5 TEFL Diploma',wta120:'Accredited 120-hour TESOL course',wta5:'Level 5 Diploma in TESOL',glt120:'120 Advanced TEFL Course',glt150:'150 Hour Online TEFL Course',glt250:'250 Hour Online TEFL Course'};
+Object.assign(T.en,{calc1:'1. Pick a school and a course',kNames:Object.assign({oth:'Another course'},KN),kOr:'Or name another course',kFrom:'From',kReg:'government-regulated',kPriv:'private accreditation',kQual:n=>`Raccoon's quality score: ${n} of 3`,
+kNote:d=>`Based on the schools' own prices as of ${d}. They change with sales.`,
+kSch:{glt:{n:'Global TEFL',cl:'Budget',tag:'private accreditation',one:'Long courses (150 and 250 h) for little money.',q:'Cheap, and the only school here with 150 and 250-hour courses. Private accreditation only (ACTDEC, CPD), not government-regulated. Its “Level 5” is just a course name, not an official level. Fine for a first job that only asks for 120 hours.'},
+wta:{n:'World TESOL Academy',cl:'Best value',tag:'Level 5 = Ofqual',one:'Cheap, and its Level 5 is official.',q:'Good value. Its Level 5 Diploma (200 h) is regulated by Ofqual, the UK government (awarded through Highfield). The 120-hour course has private accreditation only (ACCREDITAT, CPD): fine when a school asks for “120 hours”, less weight for formal jobs.'},
+tta:{n:'The TEFL Academy',cl:'Premium',tag:'Ofqual + DEAC',one:'The name employers trust.',q:'The strongest one. Both courses are regulated by Ofqual, the UK government (awarded through Qualifi), and recognised through DEAC in the US. Real tutors, guaranteed pass, a big jobs board. Employers know the name.'}}});
+Object.assign(T.ru,{calc1:'1. Выберите школу и курс',kNames:Object.assign({oth:'Другой курс'},KN),kOr:'Или укажите другой курс',kFrom:'от',kReg:'гос. регулирование',kPriv:'частная аккредитация',kQual:n=>`Оценка енота: ${n} из 3`,
+kNote:d=>`По ценам самих школ на ${d} — они меняются во время распродаж.`,
+kSch:{glt:{n:'Global TEFL',cl:'Бюджетно',tag:'частная аккредитация',one:'Длинные курсы (150 и 250 ч) за небольшие деньги.',q:'Недорого, и только здесь есть курсы на 150 и 250 часов. Аккредитация только частная (ACTDEC, CPD), не государственная. «Level 5» у них — просто название курса, а не официальный уровень. Подойдёт для первой работы, где просят только 120 часов.'},
+wta:{n:'World TESOL Academy',cl:'Выгодно',tag:'Level 5 = Ofqual',one:'Недорого, а Level 5 — официальный.',q:'Хорошее соотношение цены и качества. Level 5 Diploma (200 ч) регулируется Ofqual — госорганом Великобритании (выдаёт Highfield). У курса на 120 часов только частная аккредитация (ACCREDITAT, CPD): подходит, когда школа просит «120 часов», но для серьёзной работы весит меньше.'},
+tta:{n:'The TEFL Academy',cl:'Премиум',tag:'Ofqual + DEAC',one:'Имя, которому доверяют работодатели.',q:'Самый сильный вариант. Оба курса регулируются Ofqual — госорганом Великобритании (выдаёт Qualifi) — и признаны через DEAC в США. Настоящие преподаватели, гарантия сдачи, большая база вакансий. Работодатели знают это имя.'}}});
 /* forest: flat swaying trees in the free side margins (only when the screen is wider than the page) */
 (function(){const NSs='http://www.w3.org/2000/svg';
 const pine=(x,b,h,c,d)=>{const w=h*.52;return `<g class="sway" style="animation-delay:${d}s"><rect x="${x-h*.035}" y="${b-h*.16}" width="${h*.07}" height="${h*.16}" fill="#9C9A93"/><polygon points="${x},${b-h} ${x+w*.38},${b-h*.62} ${x-w*.38},${b-h*.62}" fill="${c}"/><polygon points="${x},${b-h*.8} ${x+w*.46},${b-h*.36} ${x-w*.46},${b-h*.36}" fill="${c}"/><polygon points="${x},${b-h*.56} ${x+w*.54},${b-h*.12} ${x-w*.54},${b-h*.12}" fill="${c}"/></g>`;};
@@ -484,38 +518,53 @@ function buildMobileSteps(){const ol=document.getElementById('msteps');ol.innerH
 T[L].steps.forEach(([h,p],i)=>{const li=document.createElement('li');const last=i===T[L].steps.length-1;
 li.innerHTML=`<span class="mp" aria-hidden="true"><svg viewBox="-8 -9 16 18">${last?'<path d="M-5 0 l3.5 3.5 L5 -4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>':'<use href="#rp"/>'}</svg></span><div><h4>${h}${last?'!':''}</h4><p>${p}</p></div>`;ol.append(li);});}
 const mq=window.matchMedia('(max-width:900px)');
-/* price calculator: course price shown = The TEFL Academy price + 25%; the raccoon adds a flat fee for the course length.
-   EN shows dollars; RU shows rubles at the daily USD->RUB rate, every amount rounded UP to the next 100 rubles */
-const KFEE={l3:100,l5:150},OFEE={120:100,150:150};
-let PR={l3:198,l5:258,usd_rub:82.18,updated:'2026-11-30'},kSel='l5',kWho='rac',oH=150;
-const kchips=document.getElementById('kchips'),koth=document.getElementById('koth'),othP=document.getElementById('othP'),kbill=document.getElementById('kbill');
-const isRub=()=>L==='ru',rate=()=>PR.usd_rub>0?PR.usd_rub:82.18,up100=v=>Math.ceil(v/100)*100;
+/* price calculator: course price shown = the school's price + 25%; Raccoon adds a flat fee for the course length
+   ($100 for 120 h, $150 for 150 h and longer). Three schools: Budget / Best value / Premium cards.
+   EN shows dollars; RU shows rubles at the daily USD->RUB rate, every amount rounded UP to the next 100 rubles.
+   Prices: prices.json (l3/l5 = The TEFL Academy; wta120, wta5, glt120, glt150, glt250), set by hand - the schools block automatic reads */
+const KS=[['glt',['glt120','glt150','glt250']],['wta',['wta120','wta5']],['tta',['tta3','tta5']]];
+const KC={tta3:{h:120,pk:'l3',s:3},tta5:{h:168,pk:'l5',s:3,rec:1},wta120:{h:120,pk:'wta120',s:2},wta5:{h:200,pk:'wta5',s:3,reg:1},glt120:{h:120,pk:'glt120',s:1},glt150:{h:150,pk:'glt150',s:1},glt250:{h:250,pk:'glt250',s:1}};
+const kSchOf=k=>KS.find(x=>x[1].includes(k))[0],kRegOf=k=>kSchOf(k)==='tta'||!!KC[k].reg;
+const kFee=h=>h>=150?150:100,OFEE={120:100,150:150};
+let PR={l3:225,l5:297,wta120:36,wta5:189,glt120:39,glt150:99,glt250:129,usd_rub:83.22,updated:'2026-12-21'},kSel='tta5',kWho='rac',oH=150;
+const kchips=document.getElementById('kchips'),koth=document.getElementById('koth'),othP=document.getElementById('othP'),kbill=document.getElementById('kbill'),kq=document.getElementById('kq'),kothw=document.getElementById('kothw');
+const isRub=()=>L==='ru',rate=()=>PR.usd_rub>0?PR.usd_rub:83.22,up100=v=>Math.ceil(v/100)*100;
 const fromUsd=v=>isRub()?up100(v*rate()):Math.round(v);
-const money=v=>isRub()?v.toLocaleString('ru-RU')+' ₽':'$'+v.toLocaleString('en-US');
+const money=v=>isRub()?v.toLocaleString('ru-RU')+' ₽':'$'+v.toLocaleString('en-US');
+const kPrice=k=>PR[KC[k].pk]>0?PR[KC[k].pk]:0;
+const kPaws=n=>`<span class="kpaws" role="img" aria-label="${T[L].kQual(n)}">`+[1,2,3].map(i=>`<svg viewBox="-8 -9 16 18" aria-hidden="true"><use href="#rp" style="color:${i<=n?'#161616':'#c4c4c0'}"/></svg>`).join('')+'</span>';
+const kTotal=k=>fromUsd(kPrice(k)*1.25)+(kWho==='self'?0:fromUsd(kFee(KC[k].h)));
+function kChip(k){const t=T[L],b=document.createElement('button');b.type='button';b.className='kchip';b.dataset.k=k;b.setAttribute('role','radio');
+b.innerHTML=k==='oth'?`<span class="kn">${t.kNames.oth}</span>`:`<span class="kn">${t.kNames[k]}${KC[k].rec?`<span class="krec">${t.kRec}</span>`:''}</span><small>${KC[k].h} ${t.kH}</small>`;
+b.onclick=()=>{kSel=k;renderCalc();if(k==='oth')othP.focus({preventScroll:true});};return b;}
 function buildCalc(){const t=T[L];kchips.innerHTML='';
-['l3','l5','oth'].forEach(k=>{const b=document.createElement('button');b.type='button';b.className='kchip';b.dataset.k=k;b.setAttribute('role','radio');
-b.innerHTML=`<span class="kn">${t.kNames[k]}${k==='l5'?`<span class="krec">${t.kRec}</span>`:''}</span>`;
-b.onclick=()=>{kSel=k;renderCalc();if(k==='oth')othP.focus({preventScroll:true});};kchips.append(b);});renderCalc();}
+KS.forEach(([s,ks])=>{const x=t.kSch[s],d=document.createElement('div');d.className='ktier'+(s==='tta'?' top':'');d.dataset.s=s;
+d.innerHTML=`<div class="kth"><div class="kclass">${x.cl}</div><h3>${x.n}</h3><span class="ktag${s==='glt'?'':' reg'}">${x.tag}</span>${kPaws(Math.max(...ks.map(k=>KC[k].s)))}</div><div class="kb"><p>${x.one} ${t.kFrom} <b class="kfrom"></b></p></div>`;
+ks.forEach(k=>d.querySelector('.kb').append(kChip(k)));kchips.append(d);});
+kothw.innerHTML=`<p class="klab" style="margin:0 0 8px">${t.kOr}</p>`;kothw.append(kChip('oth'));renderCalc();}
 function renderCalc(){const t=T[L],self=kWho==='self';
-kchips.querySelectorAll('.kchip').forEach(b=>{const on=b.dataset.k===kSel;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
+document.querySelectorAll('#calc .kchip').forEach(b=>{const on=b.dataset.k===kSel;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
+kchips.querySelectorAll('.ktier').forEach(d=>{const ks=KS.find(x=>x[0]===d.dataset.s)[1];d.querySelector('.kfrom').textContent=money(Math.min(...ks.map(kTotal)));});
 koth.classList.toggle('on',kSel==='oth');koth.classList.toggle('self',self);
 document.querySelector('#koth .kcur').dataset.cur=isRub()?'₽':'$';
 document.querySelectorAll('#othH button').forEach(b=>b.classList.toggle('on',+b.dataset.hr===oH));
 document.querySelectorAll('#kwho button').forEach(b=>b.classList.toggle('on',b.dataset.v===kWho));
-const oth=kSel==='oth',p=oth?parseFloat(othP.value):PR[kSel],ok=p>0&&isFinite(p),fee=oth?OFEE[oH]:KFEE[kSel];
-const name=oth?(self?t.kNames.oth:`${t.kNames.oth} · ${oH} ${t.kH}`):t.kNames[kSel].replace(/ \(.*/,'');
+const oth=kSel==='oth';
+if(oth)kq.innerHTML='';else{const s=kSchOf(kSel),x=t.kSch[s],rg=kRegOf(kSel);kq.innerHTML=`<h4>${x.n} <span class="ktag${rg?' reg':''}">${rg?t.kReg:t.kPriv}</span>${kPaws(KC[kSel].s)}</h4><p>${x.q}</p>`;}
+const p=oth?parseFloat(othP.value):kPrice(kSel),ok=p>0&&isFinite(p),fee=oth?OFEE[oH]:kFee(KC[kSel].h);
+const name=oth?(self?t.kNames.oth:`${t.kNames.oth} · ${oH} ${t.kH}`):`${t.kNames[kSel]} · ${KC[kSel].h} ${t.kH}<br>${t.kSch[kSchOf(kSel)].n}`;
 /* "another course": the visitor types the price in the page currency */
 const cp=oth?(isRub()?up100(p*1.25):Math.round(p*1.25)):fromUsd(p*1.25),extra=self?0:fromUsd(fee),total=cp+extra;
-const d=new Date((PR.updated||'2026-11-30')+'T12:00:00').toLocaleDateString(t.kLoc,{day:'numeric',month:'short',year:'numeric'});
+const d=new Date((PR.updated||'2026-12-21')+'T12:00:00').toLocaleDateString(t.kLoc,{day:'numeric',month:'short',year:'numeric'});
 const fx=isRub()?t.kRate(rate().toFixed(2).replace('.',',')):'';
 kbill.innerHTML=`<div class="ktitle">${t.kBill}</div><div class="kmeta"><span class="khd">${nb(name)}</span></div>`+(ok?`<div class="kline"><span>${t.kCourse}</span><span>${money(cp)}</span></div>`+(self?'':`<div class="kline"><span>${t.kFee}</span><span>${money(extra)}</span></div>`)+
-`<div class="ktot"><span>${t.kTotal}</span><b>${money(total)}</b></div>`:`<div class="kline"><span>${t.kEnter}</span><span>—</span></div><div class="ktot"><span>${t.kTotal}</span><b>${isRub()?'— ₽':'$—'}</b></div>`)+
-(()=>{const nt=(oth?t.kNoteOth+(fx?' ':''):'')+fx;return nt?`<div class="knote">${nb(nt)}</div>`:''})();
+`<div class="ktot"><span>${t.kTotal}</span><b>${money(total)}</b></div>`:`<div class="kline"><span>${t.kEnter}</span><span>—</span></div><div class="ktot"><span>${t.kTotal}</span><b>${isRub()?'— ₽':'$—'}</b></div>`)+
+(()=>{const nt=(oth?t.kNoteOth:t.kNote(d))+(fx?' '+fx:'');return `<div class="knote">${nb(nt)}</div>`})();
 }
 othP.addEventListener('input',renderCalc);
 document.querySelectorAll('#othH button').forEach(b=>b.onclick=()=>{oH=+b.dataset.hr;renderCalc();});
 document.querySelectorAll('#kwho button').forEach(b=>b.onclick=()=>{kWho=b.dataset.v;renderCalc();});
-fetch('prices.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.l3>0&&j.l5>0){PR=j;buildCalc();}}).catch(()=>{});
+fetch('prices.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.l3>0&&j.l5>0){PR=Object.assign({},PR,j);buildCalc();}}).catch(()=>{});
 function setLang(l){L=l;const t=T[l];document.documentElement.lang=l;document.title=t.title;
 document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t[el.dataset.i]);
 document.querySelectorAll('[data-h]').forEach(el=>el.innerHTML=t[el.dataset.h]);
