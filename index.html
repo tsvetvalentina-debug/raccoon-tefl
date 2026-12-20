@@ -242,6 +242,15 @@ svg.paused.s7 .stamp{opacity:1}
 .ans{position:absolute;top:22px;left:22px;right:22px;background:#fff;border:2.5px solid var(--ink);border-radius:22px;padding:12px 16px 14px;box-shadow:4px 4px 0 var(--ink);font-size:14px;line-height:1.5;z-index:2}
 .ans::after{content:"";position:absolute;left:50%;bottom:-15px;width:18px;height:18px;background:#fff;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
 .ans.pop{animation:pop .35s cubic-bezier(.34,1.6,.64,1)}
+/* phones + tablets: the FAQ list scrolls inside its box; an always-visible scroll bar shows there are more questions (sample B, chosen 21 Dec) */
+.qwrap{position:relative;min-height:0;display:flex;flex-direction:column}.qwrap .qs{flex:1 1 auto;min-height:0}
+.qtrack{display:none}
+@media (max-width:900px){
+ .qtrack{display:block;position:absolute;right:5px;top:10px;bottom:12px;width:5px;background:var(--line);border-radius:3px}
+ .qwrap.end.top .qtrack{display:none}
+ .qtrack i{position:absolute;left:0;right:0;top:0;background:var(--ink);border-radius:3px;min-height:24px}
+ .qwrap .qs{padding-right:22px;scrollbar-width:none}.qwrap .qs::-webkit-scrollbar{display:none}
+}
 footer{max-width:1280px;margin:0 auto;padding:4px 32px 28px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#5f5e5a}
 @media (prefers-reduced-motion:reduce){.paw,.stamp,.cert,.zz,.breathe,.read,.page,.tassel{animation:none}.paw,.zz{opacity:1}}
 @media (max-width:900px){.wrap{grid-template-columns:1fr;padding:20px 16px 24px}.span2,.span3{grid-column:auto}.guide{grid-row:auto}.faq,.who{grid-template-columns:1fr}.faq{height:auto}.qs{max-height:360px}#optYou{border-left:none;border-top:1px solid var(--line)}.nav{padding:0 16px}h1{font-size:clamp(25px,7.6vw,34px);overflow-wrap:normal;hyphens:manual;-webkit-hyphens:manual}h1 .hl{white-space:nowrap}.hero .b{padding:22px 18px 24px}#rpane{display:none}.msteps{display:block}.kc{grid-template-columns:1fr}.kl{border-right:none;border-bottom:1px solid var(--line);padding:18px 20px}.kr{padding:66px 16px 34px}.kpeek{right:-8px}.kpaper{padding:16px 16px 14px}.ktot b{font-size:26px;margin-left:auto}.koth{grid-template-columns:1fr}.ktw{padding:18px 16px 20px}.ktiers{grid-template-columns:1fr;grid-template-rows:none;row-gap:16px}.ktier{display:flex;flex-direction:column;gap:10px}.ktier>.kchip{min-height:72px}.faq .p{border-left:none;border-top:1px solid var(--line)}}
@@ -359,7 +368,7 @@ footer{max-width:1280px;margin:0 auto;padding:4px 32px 28px;font-family:'JetBrai
 <section class="c span3" id="faq">
 <div class="t mono"><span data-i="faqTag"></span></div>
 <div class="faq">
-<div class="qs" id="qs"></div>
+<div class="qwrap" id="qwrap"><div class="qs" id="qs"></div><div class="qtrack" aria-hidden="true"><i id="qthumb"></i></div></div>
 <div class="p" id="fpane"><div class="ans" id="ans"></div>
 <svg class="boxr" id="boxr" viewBox="0 0 120 112" width="240" aria-hidden="true"><defs><clipPath id="boxclip"><rect x="-20" y="-80" width="160" height="186"/></clipPath></defs><g clip-path="url(#boxclip)"><g class="hd"><use href="#r0" transform="translate(0,4)"/><use href="#re" transform="translate(0,4)"/></g></g><rect x="16" y="62" width="88" height="48" fill="#E2D3B8" stroke="var(--ink)" stroke-width="2"/><path d="M16 62 L4 50 L50 50 L60 62 L70 50 L116 50 L104 62" fill="#EFE3CC" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><text x="60" y="90" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="var(--ink)">TEFL · TESOL</text><rect x="44" y="96" width="32" height="6" fill="var(--ac)"/></svg>
 </div>
@@ -458,7 +467,7 @@ function peekOnce(){const ps=[...document.querySelectorAll('#forest .peek')];if(
  p.addEventListener('animationend',()=>p.classList.remove('go'),{once:true});p.classList.add('go');}
 (function loop(first){setTimeout(()=>{peekOnce();loop(false);},first?5000+Math.random()*10000:15000+Math.random()*30000);})(true);})();
 /* typography: keep short words (prepositions, conjunctions, numbers) on the same line as the next word, and never start a line with a dash */
-const nb=x=>typeof x!=='string'?x:x.replace(/(?<=^|[\s(«"])([A-Za-zА-Яа-яЁё]{1,2}|\d+(?:[–-]\d+)?|\$\d+)\s+(?=[^\s<])/g,'$1 ').replace(/\s+([—–])\s/g,' $1 ').replace(/(\d)([–-])(\d)/g,'$1⁠$2⁠$3').replace(/ ([^\s<>]{1,14}(?:<\/[a-z]+>)?)$/,(m,w,o,str)=>((str.match(/\s/g)||[]).length>=3?' ':' ')+w).replace(/(^|[\s(«])([A-Za-zА-Яа-яЁё]{1,4})-(?=[A-Za-zА-Яа-яЁё])/g,'$1$2-⁠');
+const nb=x=>typeof x!=='string'?x:x.replace(/(?<=^|[\s(«"])([A-Za-zА-Яа-яЁё]{1,2}|\d+(?:[–-]\d+)?|\$\d+)\s+(?=[^\s<])/g,'$1 ').replace(/\s+([—–])\s/g,' $1 ').replace(/(\d)([–-])(\d)/g,'$1⁠$2⁠$3').replace(/ ([^\s<>]{1,14}(?:<\/[a-z]+>)?)$/,(m,w,o,str)=>((str.match(/\s/g)||[]).length>=3?' ':' ')+w).replace(/(^|[\s(«])([A-Za-zА-Яа-яЁё]{1,4}|\d{1,4})-(?=[A-Za-zА-Яа-яЁё])/g,'$1$2-⁠');
 const nbAll=o=>{for(const k in o){if(k==='kLoc')continue;const v=o[k];if(typeof v==='string')o[k]=nb(v);else if(v&&typeof v==='object')nbAll(v);}};nbAll(T);
 let L='en';
 
@@ -543,7 +552,11 @@ function fitAns(){if(!isPhone())return;const fp=document.getElementById('fpane')
  const need=a.offsetTop+a.offsetHeight+12+bx.getBoundingClientRect().height+16*sc;fp.style.height=Math.round(Math.max(+fp.dataset.base||380,need))+'px';}
 let fzT;addEventListener('resize',()=>{clearTimeout(fzT);fzT=setTimeout(()=>{buildFaq();},150)});
 function buildFaq(){qs.innerHTML='';boxr.classList.remove('up');ans.innerHTML=`<h4>${T[L].ansH}</h4><div>${isPhone()?T[L].ansPm:T[L].ansP}</div>`;
-T[L].faq.forEach(([q,a],i)=>{const b=document.createElement('button');b.className='q';b.innerHTML=`${i===0?`<mark>${q}</mark>`:q}<span>+</span>`;b.onclick=()=>{qs.querySelectorAll('.q').forEach(x=>x.classList.toggle('on',x===b));boxr.classList.remove('up');void boxr.offsetWidth;boxr.classList.add('up');ans.classList.remove('pop');void ans.offsetWidth;ans.classList.add('pop');ans.innerHTML=`<h4>${T[L].wow[i%T[L].wow.length]}</h4><div>${a}</div>`;fitAns();if(isPhone())document.getElementById('fpane').scrollIntoView({behavior:'smooth',block:'nearest'});};qs.append(b);});sizeFaq();}
+T[L].faq.forEach(([q,a],i)=>{const b=document.createElement('button');b.className='q';b.innerHTML=`${i===0?`<mark>${q}</mark>`:q}<span>+</span>`;b.onclick=()=>{qs.querySelectorAll('.q').forEach(x=>x.classList.toggle('on',x===b));boxr.classList.remove('up');void boxr.offsetWidth;boxr.classList.add('up');ans.classList.remove('pop');void ans.offsetWidth;ans.classList.add('pop');ans.innerHTML=`<h4>${T[L].wow[i%T[L].wow.length]}</h4><div>${a}</div>`;fitAns();if(isPhone())document.getElementById('fpane').scrollIntoView({behavior:'smooth',block:'nearest'});};qs.append(b);});sizeFaq();qs.scrollTop=0;qState();}
+/* phones + tablets: move the scroll thumb; no bar when the list fits */
+const qwrap=document.getElementById('qwrap'),qthumb=document.getElementById('qthumb');
+function qState(){const max=qs.scrollHeight-qs.clientHeight;qwrap.classList.toggle('end',max<6);qwrap.classList.toggle('top',max<6);const tr=qthumb.parentElement.clientHeight,th=Math.max(24,tr*qs.clientHeight/(qs.scrollHeight||1));qthumb.style.height=th+'px';qthumb.style.transform=`translateY(${max>0?(tr-th)*qs.scrollTop/max:0}px)`;}
+qs.addEventListener('scroll',qState,{passive:true});
 
 /* language */
 /* phone version of the route: every step visible as a list */
