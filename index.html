@@ -192,7 +192,7 @@ h1,.opt h3,.ktitle{text-wrap:balance}
  #calc .kl:not(:has(.koth.on)){display:none}
  /* the list already shows each price, so the bill only appears for "another course" (typed price) */
  #calc .kc:not(:has(.koth.on)){display:none}
- .kmnote{font-size:11px;color:#5f5e5a;line-height:1.5;margin:0}
+ .kmnote:empty{display:none}.kmnote{font-size:11px;color:#5f5e5a;line-height:1.5;margin:0}
 }
 svg.paused .paw{animation:none;opacity:1}
 svg.paused .num{opacity:1}
@@ -609,7 +609,8 @@ const fx=isRub()?t.kRate(rate().toFixed(2).replace('.',',')):'';
 kbill.innerHTML=`<div class="ktitle">${t.kBill}</div><div class="kmeta"><span class="khd">${nb(name)}</span></div>`+(ok?`<div class="kline"><span>${t.kCourse}</span><span>${money(cp)}</span></div>`+(self?'':`<div class="kline"><span>${t.kFee}</span><span>${money(extra)}</span></div>`)+
 `<div class="ktot"><span>${t.kTotal}</span><b>${money(total)}</b></div>`:`<div class="kline"><span>${t.kEnter}</span><span>—</span></div><div class="ktot"><span>${t.kTotal}</span><b>${isRub()?'— ₽':'$—'}</b></div>`)+
 (()=>{const nt=(oth?t.kNoteOth:t.kNote(d))+(fx?' '+fx:'');return `<div class="knote">${nb(nt)}</div>`})();
-document.getElementById('kmnote').innerHTML=nb(t.kNote(d)+(fx?' '+fx:''));
+/* phones: no 'based on the schools' prices' sentence (user, 21 Dec); RU keeps the rate line, its attribution link is required */
+document.getElementById('kmnote').innerHTML=fx?nb(fx):'';
 }
 othP.addEventListener('input',renderCalc);
 document.querySelectorAll('#othH button').forEach(b=>b.onclick=()=>{oH=+b.dataset.hr;renderCalc();});
