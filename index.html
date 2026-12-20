@@ -56,6 +56,8 @@ label{font-size:12px;font-weight:500;display:flex;flex-direction:column;gap:6px}
 input,select{height:42px;border:1.5px solid var(--ink);padding:0 12px;font:inherit;font-size:14px;background:#fff;border-radius:0}
 input:focus,select:focus{outline:2px solid var(--ac);outline-offset:1px}
 .thanks{display:none;text-align:center;padding:30px 10px}
+.tgmsg{text-align:left;white-space:pre-wrap;word-break:break-word;font-family:'JetBrains Mono',monospace;font-size:12px;border:1.5px dashed var(--ink);background:var(--pane);padding:10px 12px;margin:14px 0 0}
+.tgbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
 .thanks h4{font-family:var(--comic);font-size:30px;font-weight:400;margin:0 0 4px;letter-spacing:.04em}
 /* who takes it */
 .tg{width:56px;height:32px;border-radius:99px;border:1.5px solid var(--ink);background:#fff;position:relative;cursor:pointer;padding:0;flex-shrink:0}
@@ -273,7 +275,7 @@ footer{max-width:1280px;margin:0 auto;padding:4px 32px 28px;font-family:'JetBrai
 <div class="ferr" id="ferr" role="alert"></div>
 <button class="btn or" type="submit" style="justify-content:center;margin-top:4px" data-i="send"></button>
 </form>
-<div class="thanks" id="thanks"><h4 data-i="gotIt"></h4><div style="font-size:14px" data-i="reply"></div><a id="waAgain" class="btn" style="margin-top:14px" target="_blank" rel="noopener" data-i="waAgain"></a></div>
+<div class="thanks" id="thanks"><h4 data-i="gotIt"></h4><div style="font-size:14px" data-i="reply"></div><pre class="tgmsg" id="tgmsg"></pre><div class="tgbtns"><button type="button" class="btn" id="tgCopy" data-i="tgCopy"></button><a id="waAgain" class="btn" target="_blank" rel="noopener" data-i="waAgain"></a></div></div>
 </div>
 </section>
 
@@ -343,7 +345,7 @@ footer{max-width:1280px;margin:0 auto;padding:4px 32px 28px;font-family:'JetBrai
 const NS='http://www.w3.org/2000/svg';
 const T={
 en:{title:'Raccoon TEFL — TEFL / TESOL pass',heroTag:'tefl / tesol pass',heroH1:'Your international teaching certificate, <span class="hl">minus the hassle</span>',heroP:'TEFL and TESOL with British (Ofqual) and American (DEAC) accreditation. Study yourself or let Raccoon handle the course for you. Completed in 3–14 days, depending on the course you choose.',
-askTag:'ask Raccoon',psst:'Psst! I know a shortcut.',fName:'Name',fContact:'Telegram, WhatsApp or email',fMsg:'Message',ferr:"Raccoon couldn't send this. Please rephrase your message.",optSelf:'I study myself',optRac:'Raccoon does it',optUnsure:'Not sure yet',send:'Send to Raccoon',gotIt:'Almost there!',reply:'WhatsApp opened with your message. Just press send. Raccoon replies within one working day.',waAgain:'→ open WhatsApp again',
+askTag:'ask Raccoon',psst:'Psst! I know a shortcut.',fName:'Name',fContact:'Telegram, WhatsApp or email',fMsg:'Message',ferr:"Raccoon couldn't send this. Please rephrase your message.",optSelf:'I study myself',optRac:'Raccoon does it',optUnsure:'Not sure yet',send:'Send to Raccoon',gotIt:'Almost there!',reply:'Telegram opened in a new tab. Your message is copied: paste it into the chat with @raccoon_tefl and press send. Raccoon replies within one working day.',waAgain:'→ open Telegram again',tgCopy:'Copy message',tgCopied:'Copied!',
 waMsg:(n,c,p,m)=>`Hi Raccoon TEFL! I'd like a TEFL / TESOL certificate.\nName: ${n}\nContact: ${c}\nPlan: ${p}`+(m?`\nMessage: ${m}`:''),
 whoTag:'who takes the course?',toggle:'Switch who takes the course',youH:'You do',youP:'Raccoon naps while you study at your own pace. Course access for 6 months.',racH:'Raccoon does it',racP:'Raccoon takes the course for you. Certificate in 3–14 days, depending on the course. The course materials stay with you.',selected:'selected',
 routeTag:"Raccoon's route",rhint:"Click a paw and I'll tell you everything",routeAria:'Raccoon route, 6 clickable steps',step:'Step',close:'Close',
@@ -364,7 +366,7 @@ faq:[
 ['Does the certificate expire?','No. A TEFL certificate is valid for life.']],
 wow:['Good one!','No problem!','Simple!','Easy one!','Here we go!','Ooh, nice!','Listen up!','Great question!','Sure thing!','Yep!','Easy!','Good news!']},
 ru:{title:'Raccoon TEFL — TEFL / TESOL под ключ',heroTag:'tefl / tesol под ключ',heroH1:'Международный сертификат преподавателя <span class="hl">без лишних хлопот</span>',heroP:'TEFL и TESOL с британской (Ofqual) и американской (DEAC) аккредитацией. Учитесь сами или доверьте курс еноту. Прохождение за 3–14 дней — в зависимости от выбранного курса.',
-askTag:'спросите енота',psst:'Пс-с! Я знаю короткий путь.',fName:'Имя',fContact:'Telegram, WhatsApp или email',fMsg:'Сообщение',ferr:'Енот не может отправить это сообщение. Пожалуйста, переформулируйте его.',optSelf:'Учусь сам(а)',optRac:'Енот всё сделает',optUnsure:'Пока не знаю',send:'Отправить еноту',gotIt:'Почти готово!',reply:'Открылся WhatsApp с вашим сообщением — осталось нажать «Отправить». Енот ответит в течение рабочего дня.',waAgain:'→ открыть WhatsApp ещё раз',
+askTag:'спросите енота',psst:'Пс-с! Я знаю короткий путь.',fName:'Имя',fContact:'Telegram, WhatsApp или email',fMsg:'Сообщение',ferr:'Енот не может отправить это сообщение. Пожалуйста, переформулируйте его.',optSelf:'Учусь сам(а)',optRac:'Енот всё сделает',optUnsure:'Пока не знаю',send:'Отправить еноту',gotIt:'Почти готово!',reply:'Telegram открылся в новой вкладке. Сообщение скопировано — вставьте его в чат с @raccoon_tefl и нажмите «Отправить». Енот ответит в течение рабочего дня.',waAgain:'→ открыть Telegram ещё раз',tgCopy:'Скопировать сообщение',tgCopied:'Скопировано!',
 waMsg:(n,c,p,m)=>`Здравствуйте, Raccoon TEFL! Хочу сертификат TEFL / TESOL.\nИмя: ${n}\nКонтакт: ${c}\nФормат: ${p}`+(m?`\nСообщение: ${m}`:''),
 whoTag:'кто проходит курс?',toggle:'Переключить, кто проходит курс',youH:'Вы сами',youP:'Енот спит, а вы учитесь в своём темпе. Доступ к курсу на 6 месяцев.',racH:'Енот всё сделает',racP:'Енот проходит курс за вас. Сертификат за 3–14 дней в зависимости от курса. Материалы курса остаются у вас.',selected:'выбрано',
 routeTag:'путь енота',rhint:'Нажмите на лапку — всё расскажу',routeAria:'Путь енота, 6 шагов',step:'Шаг',close:'Закрыть',
@@ -386,11 +388,11 @@ faq:[
 wow:['Хороший вопрос!','Без проблем!','Всё просто!','Легко!','Смотрите!','О, интересно!','Слушайте!','Отличный вопрос!','Конечно!','Ага!','Проще простого!','Хорошая новость!']}};
 /* price calculator texts */
 Object.assign(T.en,{calcTag:'how much with Raccoon?',calc1:'1. Pick a course',calc2:'2. Who takes it?',segRac:'Raccoon does it',segSelf:'I study myself',othPrice:'Course price, USD',othHours:'Course hours',
-kNames:{l3:'Online Level 3 TEFL Certificate (120 hrs)',l5:'Online Level 5 TEFL Diploma (168 hrs)',oth:'Another course'},kRec:'Raccoon recommends',kH:'h',kYour:'your price',
+kNames:{l3:'Online Level 3 TEFL Certificate (120 hrs)',l5:'Online Level 5 TEFL Diploma (168 hrs)',oth:'Another course'},kRec:'Raccoon has this one',kH:'h',kYour:'your price',
 kBill:"Raccoon's bill",kCourse:'Course',kCourseTTA:'Course (The TEFL Academy)',kFee:'Buying and passing it for you',kTotal:'Total',kEnter:'Enter the course price',
 kNote:d=>`Based on theteflacademy.com prices as of ${d}. They change with sales.`,kNoteOth:'Based on the course price you entered.',kCta:'Ask Raccoon about it',kLoc:'en-US'});
 Object.assign(T.ru,{calcTag:'сколько стоит с енотом?',calc1:'1. Выберите курс',calc2:'2. Кто проходит?',segRac:'Енот всё сделает',segSelf:'Учусь сам(а)',othPrice:'Цена курса, ₽',othHours:'Часов в курсе',
-kNames:{l3:'Online Level 3 TEFL Certificate (120 ч)',l5:'Online Level 5 TEFL Diploma (168 ч)',oth:'Другой курс'},kRec:'енот советует',kH:'ч',kYour:'ваша цена',
+kNames:{l3:'Online Level 3 TEFL Certificate (120 ч)',l5:'Online Level 5 TEFL Diploma (168 ч)',oth:'Другой курс'},kRec:'есть у енота',kH:'ч',kYour:'ваша цена',
 kBill:'счёт от енота',kCourse:'Курс',kCourseTTA:'Курс (The TEFL Academy)',kFee:'Покупка и прохождение за вас',kTotal:'Итого',kEnter:'Введите цену курса',
 kNote:d=>`По ценам theteflacademy.com на ${d} — они меняются во время распродаж.`,kRate:r=>`Курс: $1 = ${r} ₽, обновляется ежедневно.<br><span style="white-space:nowrap">(<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>)</span>`,kNoteOth:'По цене курса, которую вы указали.',kCta:'Спросить енота',kLoc:'ru-RU'});
 /* three schools for the calculator (official course names stay in English) */
@@ -443,7 +445,7 @@ function choose(rac){tg.classList.toggle('on',rac);optYou.classList.toggle('on',
 tg.onclick=()=>choose(!tg.classList.contains('on'));optYou.onclick=()=>choose(false);optRac.onclick=()=>choose(true);
 
 /* form */
-const WA='000000000000';
+const TG='raccoon_tefl'; /* form messages go to Raccoon's Telegram (since 2026-12-21; was WhatsApp) */
 /* hidden filter: rude words (EN/RU, incl. simple disguises like 3=e, 0=o, f.u.c.k) are not sent; the person only sees a polite "please rephrase" */
 const RUDE_WORD=/(^|[^a-zа-я])(fuck|motherf|shit|bitch|cunt|asshole|bastard|whore|slut|fag|nigg|retard|idiot|moron|dumbass|wank|twat|prick|хуй|хуе|хуя|хули|нахуй|похуй|охуе|пизд|распизд|спизд|ебан|ебат|ебал|ебл|ебу|заеб|выеб|наеб|отъеб|уеб|долбо|бля|сука|суки|сучк|мудак|мудил|пидор|пидар|педик|гандон|шлюх|залуп|дроч|мраз|тварь|чмо|дебил|идиот|урод|говн)/;
 
@@ -459,8 +461,10 @@ if(f.elements['website'].value)return; /* bot trap: real people never see this f
 const n=f.elements['name'].value.trim(),c=f.elements['contact'].value.trim(),m=fmsg.value.trim().slice(0,100);
 if(isRude(n+' '+c+' '+m)){ferr.textContent=T[L].ferr;return;}ferr.textContent='';
 const msg=T[L].waMsg(n,c,T[L][plan.value==='self'?'optSelf':'optRac'],m);
-const url=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
-window.open(url,'_blank','noopener');document.getElementById('waAgain').href=url;
+/* Telegram cannot pre-fill a message to a username, so the message is copied and shown for pasting */
+const url=`https://t.me/${TG}`,copy=()=>navigator.clipboard&&navigator.clipboard.writeText(msg).catch(()=>{});
+copy();window.open(url,'_blank','noopener');document.getElementById('waAgain').href=url;document.getElementById('tgmsg').textContent=msg;
+const cb=document.getElementById('tgCopy');cb.textContent=T[L].tgCopy;cb.onclick=()=>{copy();cb.textContent=T[L].tgCopied;};
 f.style.display='none';document.getElementById('thanks').style.display='block';};
 
 /* route */
