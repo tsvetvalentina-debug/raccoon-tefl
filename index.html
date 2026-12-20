@@ -189,6 +189,9 @@ h1,.opt h3,.ktitle{text-wrap:balance}
  .kmp{font-weight:600;font-size:15px;white-space:nowrap}
  #kq,#kothw,#calc .kl>[data-i=calc2],#kwho{display:none}
  #calc .kl:not(:has(.koth.on)){display:none}
+ /* the list already shows each price, so the bill only appears for "another course" (typed price) */
+ #calc .kc:not(:has(.koth.on)){display:none}
+ .kmnote{font-size:11px;color:#5f5e5a;line-height:1.5;margin:0}
 }
 svg.paused .paw{animation:none;opacity:1}
 svg.paused .num{opacity:1}
@@ -255,8 +258,8 @@ footer{max-width:1280px;margin:0 auto;padding:4px 32px 28px;font-family:'JetBrai
  .ktw{padding:20px}.ktiers{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ktiers{grid-template-rows:auto auto repeat(3,1fr) 0;row-gap:0}.ktier{display:grid;gap:0;row-gap:10px}.ktier .kth{padding:10px 11px}.ktier>p{padding:2px 11px 0}.ktier>.kchip{margin:0 11px;padding:9px 10px;font-size:14px}
  .faq{grid-template-columns:1.1fr 1fr;height:460px}.qs{max-height:none}.faq .p{border-top:none;border-left:1px solid var(--line)}.boxr{width:200px}
 }
-/* phones: headline, who takes the course, route, then the contact form, calculator, FAQ */
-@media (max-width:699px){.hero{order:1}#who{order:2}#route{order:3}.guide{order:4}#calc{order:5}#faq{order:6}}
+/* phones: headline, who takes the course, route, calculator, then the contact form, FAQ */
+@media (max-width:699px){.hero{order:1}#who{order:2}#route{order:3}#calc{order:4}.guide{order:5}#faq{order:6}}
 /* phones: 'who takes the course' shows only the chosen option (studying raccoon by default); the switch shows the other one */
 @media (max-width:699px){.who{grid-template-columns:1fr}.who .opt:not(.on){display:none}#optYou{border:none}.opt .b{min-height:0;padding:14px 16px 12px}.opt .p{min-height:0;padding:10px 0 12px}.opt .tag{display:none}#optRacBtn svg{width:118px}#optYou svg{width:118px}}
 </style>
@@ -336,7 +339,7 @@ footer{max-width:1280px;margin:0 auto;padding:4px 32px 28px;font-family:'JetBrai
 
 <section class="c span3" id="calc">
 <div class="t mono"><span data-i="calcTag"></span></div>
-<div class="ktw"><p class="klab" data-i="calc1"></p><div class="ktiers" id="kchips" role="radiogroup"></div><div class="kml" id="kml"><div class="ksw" id="ksw" role="tablist"></div><div class="kq kmq" id="kmq"></div><div id="kmlist" role="radiogroup"></div><div class="kseg" id="kwho2" role="radiogroup"><button type="button" data-v="rac" data-i="segRac"></button><button type="button" data-v="self" data-i="segSelf"></button></div></div></div>
+<div class="ktw"><p class="klab" data-i="calc1"></p><div class="ktiers" id="kchips" role="radiogroup"></div><div class="kml" id="kml"><div class="ksw" id="ksw" role="tablist"></div><div class="kq kmq" id="kmq"></div><div id="kmlist" role="radiogroup"></div><div class="kseg" id="kwho2" role="radiogroup"><button type="button" data-v="rac" data-i="segRac"></button><button type="button" data-v="self" data-i="segSelf"></button></div><p class="kmnote" id="kmnote"></p></div></div>
 <div class="kc">
 <div class="kl">
 <div class="kq" id="kq"></div>
@@ -605,6 +608,7 @@ const fx=isRub()?t.kRate(rate().toFixed(2).replace('.',',')):'';
 kbill.innerHTML=`<div class="ktitle">${t.kBill}</div><div class="kmeta"><span class="khd">${nb(name)}</span></div>`+(ok?`<div class="kline"><span>${t.kCourse}</span><span>${money(cp)}</span></div>`+(self?'':`<div class="kline"><span>${t.kFee}</span><span>${money(extra)}</span></div>`)+
 `<div class="ktot"><span>${t.kTotal}</span><b>${money(total)}</b></div>`:`<div class="kline"><span>${t.kEnter}</span><span>—</span></div><div class="ktot"><span>${t.kTotal}</span><b>${isRub()?'— ₽':'$—'}</b></div>`)+
 (()=>{const nt=(oth?t.kNoteOth:t.kNote(d))+(fx?' '+fx:'');return `<div class="knote">${nb(nt)}</div>`})();
+document.getElementById('kmnote').innerHTML=nb(t.kNote(d)+(fx?' '+fx:''));
 }
 othP.addEventListener('input',renderCalc);
 document.querySelectorAll('#othH button').forEach(b=>b.onclick=()=>{oH=+b.dataset.hr;renderCalc();});
