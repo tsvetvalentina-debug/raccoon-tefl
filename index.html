@@ -167,6 +167,27 @@ h1,.opt h3,.ktitle{text-wrap:balance}
 .kq p{margin:0;text-wrap:pretty}
 #kothw .kchip{width:100%}
 .kline span:last-child{white-space:nowrap}
+/* phones: one short list of all courses with prices instead of the three cards */
+.kml{display:none}
+@media (max-width:699px){
+ .ktiers{display:none}.kml{display:flex;flex-direction:column;gap:12px}
+ #kmlist{display:flex;flex-direction:column}
+ .kmg{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:12px 0 6px}
+ .ksw{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--ink);background:#fff}
+ .ksw button{border:none;background:none;padding:9px 4px;min-height:48px;font:inherit;font-size:13px;line-height:1.2;color:var(--ink);cursor:pointer}
+ .ksw button+button{border-left:1.5px solid var(--ink)}.ksw button.on{background:var(--ink);color:#fff}
+ .kmq h4{margin:0 0 4px}.kmq p{margin:0}
+ #kmlist .kchip.kx{display:none}
+ #kmlist .kchip{min-height:50px;padding:8px 12px;font-size:14px;gap:10px}
+ #kmlist .kchip+.kchip{margin-top:-1.5px}
+ #kmlist .kchip.on{position:relative;z-index:1}
+ .kmn{display:flex;flex-direction:column;gap:1px;line-height:1.3}
+ .kmn small{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#5f5e5a}
+ #kmlist .kchip.on .kmn small{color:var(--ink)}
+ .kmp{font-weight:600;font-size:15px;white-space:nowrap}
+ #kq,#kothw,#calc .kl>[data-i=calc2],#kwho{display:none}
+ #calc .kl:not(:has(.koth.on)){display:none}
+}
 svg.paused .paw{animation:none;opacity:1}
 svg.paused .num{opacity:1}
 svg.paused .cert{animation:none}
@@ -313,7 +334,7 @@ footer{max-width:1280px;margin:0 auto;padding:4px 32px 28px;font-family:'JetBrai
 
 <section class="c span3" id="calc">
 <div class="t mono"><span data-i="calcTag"></span></div>
-<div class="ktw"><p class="klab" data-i="calc1"></p><div class="ktiers" id="kchips" role="radiogroup"></div></div>
+<div class="ktw"><p class="klab" data-i="calc1"></p><div class="ktiers" id="kchips" role="radiogroup"></div><div class="kml" id="kml"><div class="ksw" id="ksw" role="tablist"></div><div class="kq kmq" id="kmq"></div><div id="kmlist" role="radiogroup"></div><div class="kseg" id="kwho2" role="radiogroup"><button type="button" data-v="rac" data-i="segRac"></button><button type="button" data-v="self" data-i="segSelf"></button></div></div></div>
 <div class="kc">
 <div class="kl">
 <div class="kq" id="kq"></div>
@@ -530,6 +551,7 @@ const KS=[['glt',['glt120','glt150','glt250']],['wta',['wta120','wta5']],['tta',
 const KC={tta3:{h:120,pk:'l3',s:3},tta5:{h:168,pk:'l5',s:3,rec:1},wta120:{h:120,pk:'wta120',s:2},wta5:{h:200,pk:'wta5',s:2,reg:1},glt120:{h:120,pk:'glt120',s:1},glt150:{h:150,pk:'glt150',s:1},glt250:{h:250,pk:'glt250',s:1}};
 const kSchOf=k=>KS.find(x=>x[1].includes(k))[0],kRegOf=k=>kSchOf(k)==='tta'||!!KC[k].reg;
 const kFee=h=>h>=150?150:100,OFEE={120:100,150:150};
+let kMs='tta';
 let PR={l3:225,l5:297,wta120:36,wta5:189,glt120:39,glt150:99,glt250:129,usd_rub:83.22,updated:'2026-12-21'},kSel='tta5',kWho='rac',oH=150;
 const kchips=document.getElementById('kchips'),koth=document.getElementById('koth'),othP=document.getElementById('othP'),kbill=document.getElementById('kbill'),kq=document.getElementById('kq'),kothw=document.getElementById('kothw');
 const isRub=()=>L==='ru',rate=()=>PR.usd_rub>0?PR.usd_rub:83.22,up100=v=>Math.ceil(v/100)*100;
@@ -545,14 +567,28 @@ function buildCalc(){const t=T[L];kchips.innerHTML='';
 KS.forEach(([s,ks])=>{const x=t.kSch[s],d=document.createElement('div');d.className='ktier'+(s==='tta'?' top':'');d.dataset.s=s;
 d.innerHTML=`<div class="kth"><div class="kclass">${x.cl}</div><h3>${x.n}</h3><span class="ktag${s==='glt'?'':' reg'}">${x.tag}</span>${kPaws(Math.max(...ks.map(k=>KC[k].s)))}</div><p>${x.one}<br>${t.kFrom} <b class="kfrom"></b></p>`;
 ks.forEach(k=>d.append(kChip(k)));kchips.append(d);});
-kothw.innerHTML=`<p class="klab" style="margin:0 0 8px">${t.kOr}</p>`;kothw.append(kChip('oth'));renderCalc();}
+kothw.innerHTML=`<p class="klab" style="margin:0 0 8px">${t.kOr}</p>`;kothw.append(kChip('oth'));
+/* phones: school switch (Budget / Best value / Premium), then only that school's courses with prices */
+const ml=document.getElementById('kmlist'),sw=document.getElementById('ksw');ml.innerHTML='';sw.innerHTML='';
+const row=k=>{const b=document.createElement('button');b.type='button';b.className='kchip';b.dataset.k=k;b.setAttribute('role','radio');
+b.innerHTML=k==='oth'?`<span class="kmn">${t.kNames.oth}</span><b class="kmp" data-p="oth">${t.kYour}</b>`:`<span class="kmn"><span>${t.kNames[k]}${KC[k].rec?` <span class="krec">${t.kRec}</span>`:''}</span><small>${KC[k].h} ${t.kH}</small></span><b class="kmp" data-p="${k}"></b>`;
+b.onclick=()=>{kSel=k;renderCalc();if(k==='oth')othP.focus({preventScroll:true});};return b;};
+KS.forEach(([s,ks])=>{const b=document.createElement('button');b.type='button';b.dataset.s=s;b.setAttribute('role','tab');b.textContent=t.kSch[s].n;
+b.onclick=()=>{kMs=s;kSel=(ks.find(k=>KC[k].rec)||ks[ks.length-1]);renderCalc();};sw.append(b);ks.forEach(k=>ml.append(row(k)));});
+const og=document.createElement('div');og.className='kmg';og.textContent=t.kOr;ml.append(og,row('oth'));
+renderCalc();}
 function renderCalc(){const t=T[L],self=kWho==='self';
 document.querySelectorAll('#calc .kchip').forEach(b=>{const on=b.dataset.k===kSel;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
 kchips.querySelectorAll('.ktier').forEach(d=>{const ks=KS.find(x=>x[0]===d.dataset.s)[1];d.querySelector('.kfrom').textContent=money(Math.min(...ks.map(kTotal)));});
+document.querySelectorAll('#kmlist .kmp:not([data-p=oth])').forEach(e=>e.textContent=money(kTotal(e.dataset.p)));
+if(kSel!=='oth')kMs=kSchOf(kSel);
+document.querySelectorAll('#ksw button').forEach(b=>{const on=b.dataset.s===kMs;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
+document.querySelectorAll('#kmlist .kchip:not([data-k=oth])').forEach(b=>b.classList.toggle('kx',kSchOf(b.dataset.k)!==kMs));
+{const x=T[L].kSch[kMs],rg=kMs!=='glt';document.getElementById('kmq').innerHTML=`<h4><span class="ktag${rg?' reg':''}">${x.tag}</span>${kPaws(Math.max(...KS.find(y=>y[0]===kMs)[1].map(k=>KC[k].s)))}</h4><p>${x.one}</p>`;}
 koth.classList.toggle('on',kSel==='oth');koth.classList.toggle('self',self);
 document.querySelector('#koth .kcur').dataset.cur=isRub()?'₽':'$';
 document.querySelectorAll('#othH button').forEach(b=>b.classList.toggle('on',+b.dataset.hr===oH));
-document.querySelectorAll('#kwho button').forEach(b=>b.classList.toggle('on',b.dataset.v===kWho));
+document.querySelectorAll('#kwho button,#kwho2 button').forEach(b=>b.classList.toggle('on',b.dataset.v===kWho));
 const oth=kSel==='oth';
 if(oth)kq.innerHTML='';else{const s=kSchOf(kSel),x=t.kSch[s],rg=kRegOf(kSel);kq.innerHTML=`<h4>${x.n} <span class="ktag${rg?' reg':''}">${rg?t.kReg:t.kPriv}</span>${kPaws(KC[kSel].s)}</h4><p>${x.q}</p>`;}
 const p=oth?parseFloat(othP.value):kPrice(kSel),ok=p>0&&isFinite(p),fee=oth?OFEE[oH]:kFee(KC[kSel].h);
@@ -567,7 +603,7 @@ kbill.innerHTML=`<div class="ktitle">${t.kBill}</div><div class="kmeta"><span cl
 }
 othP.addEventListener('input',renderCalc);
 document.querySelectorAll('#othH button').forEach(b=>b.onclick=()=>{oH=+b.dataset.hr;renderCalc();});
-document.querySelectorAll('#kwho button').forEach(b=>b.onclick=()=>{kWho=b.dataset.v;renderCalc();});
+document.querySelectorAll('#kwho button,#kwho2 button').forEach(b=>b.onclick=()=>{kWho=b.dataset.v;renderCalc();});
 fetch('prices.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.l3>0&&j.l5>0){PR=Object.assign({},PR,j);buildCalc();}}).catch(()=>{});
 function setLang(l){L=l;const t=T[l];document.documentElement.lang=l;document.title=t.title;
 document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t[el.dataset.i]);
