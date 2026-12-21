@@ -1,0 +1,6 @@
+# Raccoon TEFL: everyone is welcome, search engines and AI assistants included.
+User-agent: *
+Allow: /
+Disallow: /scripts/
+
+Sitemap: https://raccoontefl.com/sitemap.xml
