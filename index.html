@@ -18,8 +18,7 @@
 <link rel="canonical" href="https://tsvetvalentina-debug.github.io/raccoon-tefl/">
 <meta name="theme-color" content="#FAFAF8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E%3Cpolygon points='28,34 36,8 54,26' fill='%239C9A93'/%3E%3Cpolygon points='66,26 84,8 92,34' fill='%239C9A93'/%3E%3Cellipse cx='60' cy='56' rx='38' ry='30' fill='%23C9C7C0'/%3E%3Cellipse cx='60' cy='72' rx='18' ry='12' fill='%23fff'/%3E%3Cpath d='M22 50 Q60 30 98 50 Q94 66 76 60 Q60 54 44 60 Q26 66 22 50Z' fill='%23161616'/%3E%3Ccircle cx='45' cy='52' r='6.5' fill='%23fff'/%3E%3Ccircle cx='75' cy='52' r='6.5' fill='%23fff'/%3E%3Ccircle cx='46' cy='53' r='3' fill='%23161616'/%3E%3Ccircle cx='76' cy='53' r='3' fill='%23161616'/%3E%3Cellipse cx='60' cy='66' rx='5' ry='3.5' fill='%23161616'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Bangers&family=Oswald:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css"><!-- fonts hosted here, not on Google (no visitor IPs go to Google) -->
 <style>
 :root{--ink:#161616;--ac:#FF6A1A;--fur:#C9C7C0;--fur2:#9C9A93;--pane:#F1F1EF;--page:#FAFAF8;--line:#d9d9d6;--comic:Bangers,Oswald,cursive}
 *{box-sizing:border-box}
@@ -117,7 +116,8 @@ input:focus,select:focus{outline:2px solid var(--ac);outline-offset:1px}
 @keyframes fpeek{0%{transform:translateX(0) rotate(0)}18%,76%{transform:translateX(var(--px)) rotate(var(--pr))}30%{transform:translateX(var(--px)) rotate(calc(var(--pr) * .4))}94%,100%{transform:translateX(0) rotate(0)}}
 @media (prefers-reduced-motion:reduce){#forest .sway{animation:none}#forest .peek.r{animation:none;transform:translateX(var(--px)) rotate(var(--pr))}}
 /* message box + hidden bot trap */
-textarea{border:1.5px solid var(--ink);padding:9px 12px;font:inherit;font-size:14px;background:#fff;border-radius:0;resize:none;height:62px}
+textarea{border:1.5px solid var(--ink);padding:9px 12px;font:inherit;font-size:14px;background:#fff;border-radius:0;resize:none;height:120px}
+.fnote{margin:-4px 0 0;font-size:12px;color:#5f5e5a;line-height:1.45}
 textarea:focus{outline:2px solid var(--ac);outline-offset:1px}
 .mcount{align-self:flex-end;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:400;color:#5f5e5a;margin-top:-2px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -314,9 +314,8 @@ footer a{color:var(--ink)}
 </div>
 <div class="b">
 <form id="lead">
-<label><span data-i="fName"></span><input required name="name" autocomplete="name"></label>
-<label><span data-i="fContact"></span><input required name="contact"></label>
-<label><span data-i="fMsg"></span><textarea name="message" id="fmsg" maxlength="100" rows="2"></textarea><span class="mcount" id="mcount" aria-live="polite">0/100</span></label>
+<label><span data-i="fMsg"></span><textarea name="message" id="fmsg" maxlength="300" rows="4" required data-ph="fPh"></textarea><span class="mcount" id="mcount" aria-live="polite">0/300</span></label>
+<p class="fnote" data-i="fNote"></p>
 <input type="hidden" name="plan" id="plan" value="raccoon">
 <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="ferr" id="ferr" role="alert"></div>
@@ -386,17 +385,17 @@ footer a{color:var(--ink)}
 </div>
 </section>
 </main>
-<footer><span>© 2026 raccoon tefl</span><span class="fsep">·</span><span data-i="fRun"></span><span class="fsep">·</span><a href="https://t.me/raccoon_tefl" target="_blank" rel="noopener">Telegram @raccoon_tefl</a></footer>
+<footer><span>© 2026 raccoon tefl</span><span class="fsep">·</span><span data-i="fRun"></span><span class="fsep">·</span><a href="https://t.me/raccoon_tefl" target="_blank" rel="noopener">Telegram @raccoon_tefl</a><span class="fsep">·</span><a href="privacy.html" data-i="fPriv"></a></footer>
 
 <script>
 const NS='http://www.w3.org/2000/svg';
 const T={
 en:{title:'Raccoon TEFL — TEFL / TESOL pass',heroTag:'tefl / tesol pass',heroH1:'Your international teaching certificate, <span class="hl">minus the hassle</span>',heroP:'TEFL and TESOL with British (Ofqual) and American (DEAC) accreditation. Study yourself or let Raccoon handle the course for you. Completed in 3–14 days, depending on the course you choose.',
-askTag:'ask Raccoon',psst:'Psst! I know a shortcut.',fName:'Name',fContact:'Telegram, WhatsApp or email',fMsg:'Message',ferr:"Raccoon couldn't send this. Please rephrase your message.",optSelf:'I study myself',optRac:'Raccoon does it',optUnsure:'Not sure yet',send:'Send to Raccoon',gotIt:'Almost there!',reply:'Your message is copied. Open Telegram, paste it into the chat with @raccoon_tefl and press send. Raccoon replies within one working day.',waAgain:'Open Telegram',tgBack:'← Back to the form',tgCopy:'Copy message',tgCopied:'Copied!',
-waMsg:(n,c,p,m)=>`Hi Raccoon TEFL! I'd like a TEFL / TESOL certificate.\nName: ${n}\nContact: ${c}\nPlan: ${p}`+(m?`\nMessage: ${m}`:''),
+askTag:'ask Raccoon',psst:'Psst! I know a shortcut.',fMsg:'Your question for Raccoon',fPh:'For example: which course do I need to teach in Vietnam?',fNote:'Your message goes to Raccoon in Telegram. We don\'t ask for your name or contact here.',ferr:"Raccoon couldn't send this. Please rephrase your message.",optSelf:'I study myself',optRac:'Raccoon does it',optUnsure:'Not sure yet',send:'Send to Raccoon',gotIt:'Almost there!',reply:'Your message is copied. Open Telegram, paste it into the chat with @raccoon_tefl and press send. Raccoon replies within one working day.',waAgain:'Open Telegram',tgBack:'← Back to the form',tgCopy:'Copy message',tgCopied:'Copied!',
+waMsg:(p,m)=>`Hi Raccoon TEFL! I'd like a TEFL / TESOL certificate.\nPlan: ${p}\nQuestion: ${m}`,
 whoTag:'who takes the course?',toggle:'Switch who takes the course',youH:'You do',youP:'Raccoon naps while you study at your own pace. Course access as per the school\'s terms.',racH:'Raccoon does it',racP:'Raccoon handles the course for you. Certificate in 3–14 days, depending on the course. The course materials stay with you.',selected:'selected',
 routeTag:"Raccoon's route",rhint:"Click a paw and I'll tell you everything",routeAria:'Raccoon route, 6 clickable steps',step:'Step',close:'Close',
-faqTag:'Raccoon answers',fRun:'Run by the Raccoon TEFL team',ansH:'Ask me anything!',ansP:"Pick a question on the left and I'll pop out of the box with the answer.",ansPm:"Pick a question above and I'll pop out of the box with the answer.",
+faqTag:'Raccoon answers',fPriv:'Privacy',fRun:'Run by the Raccoon TEFL team',ansH:'Ask me anything!',ansP:"Pick a question on the left and I'll pop out of the box with the answer.",ansPm:"Pick a question above and I'll pop out of the box with the answer.",
 steps:[['Request','Message Raccoon, and he will reply within one working day.'],['Free consultation','Raccoon will suggest a course to fit your goal and budget.'],['Contract','An official contract, so everything is on paper.'],['Payment','The course is paid in full, Raccoon\'s work is a 50% prepayment. Cash in paws, and Raccoon is on it!'],['The course','Study on the school\'s platform, or let Raccoon handle it for you.'],['Certificate','Your e-certificate from Raccoon in 3–14 days, depending on the course, or as soon as you finish the course yourself. A paper copy can be shipped to any country, as per the chosen school\'s terms.']],
 faq:[
 ['What does Raccoon recommend?','My pick is the Level 5 TEFL from The TEFL Academy: 168 hours, regulated by Ofqual (awarded by Qualifi) with a DEAC-approved curriculum. Not as short as 120 hours, not as long as the longest courses, and the same level as CELTA.'],
@@ -413,11 +412,11 @@ faq:[
 ['Does the certificate expire?','No. A TEFL certificate is valid for life.']],
 wow:['Good one!','No problem!','Simple!','Easy one!','Here we go!','Ooh, nice!','Listen up!','Great question!','Sure thing!','Yep!','Easy!','Good news!']},
 ru:{title:'Raccoon TEFL — TEFL / TESOL под ключ',heroTag:'tefl / tesol под ключ',heroH1:'Международный сертификат преподавателя <span class="hl">без лишних хлопот</span>',heroP:'TEFL и TESOL с британской (Ofqual) и американской (DEAC) аккредитацией. Учитесь сами или доверьте курс еноту. Прохождение за 3–14 дней — в зависимости от выбранного курса.',
-askTag:'спросите енота',psst:'Пс-с! Я знаю короткий путь.',fName:'Имя',fContact:'Telegram, WhatsApp или email',fMsg:'Сообщение',ferr:'Енот не может отправить это сообщение. Пожалуйста, переформулируйте его.',optSelf:'Учусь сам(а)',optRac:'Енот всё сделает',optUnsure:'Пока не знаю',send:'Отправить еноту',gotIt:'Почти готово!',reply:'Сообщение скопировано. Откройте Telegram, вставьте его в чат с @raccoon_tefl и нажмите «Отправить». Енот ответит в течение рабочего дня.',waAgain:'Открыть Telegram',tgBack:'← Вернуться к форме',tgCopy:'Скопировать сообщение',tgCopied:'Скопировано!',
-waMsg:(n,c,p,m)=>`Здравствуйте, Raccoon TEFL! Хочу сертификат TEFL / TESOL.\nИмя: ${n}\nКонтакт: ${c}\nФормат: ${p}`+(m?`\nСообщение: ${m}`:''),
+askTag:'спросите енота',psst:'Пс-с! Я знаю короткий путь.',fMsg:'Ваш вопрос еноту',fPh:'Например: какой курс нужен, чтобы преподавать во Вьетнаме?',fNote:'Сообщение уйдёт еноту в Telegram. Имя и контакты здесь не нужны.',ferr:'Енот не может отправить это сообщение. Пожалуйста, переформулируйте его.',optSelf:'Учусь сам(а)',optRac:'Енот всё сделает',optUnsure:'Пока не знаю',send:'Отправить еноту',gotIt:'Почти готово!',reply:'Сообщение скопировано. Откройте Telegram, вставьте его в чат с @raccoon_tefl и нажмите «Отправить». Енот ответит в течение рабочего дня.',waAgain:'Открыть Telegram',tgBack:'← Вернуться к форме',tgCopy:'Скопировать сообщение',tgCopied:'Скопировано!',
+waMsg:(p,m)=>`Здравствуйте, Raccoon TEFL! Хочу сертификат TEFL / TESOL.\nФормат: ${p}\nВопрос: ${m}`,
 whoTag:'кто проходит курс?',toggle:'Переключить, кто проходит курс',youH:'Вы сами',youP:'Енот спит, а вы учитесь в своём темпе. Доступ к курсу — по условиям школы.',racH:'Енот всё сделает',racP:'Енот берёт курс на себя. Сертификат за 3–14 дней в зависимости от курса. Материалы курса остаются у вас.',selected:'выбрано',
 routeTag:'путь енота',rhint:'Нажмите на лапку — всё расскажу',routeAria:'Путь енота, 6 шагов',step:'Шаг',close:'Закрыть',
-faqTag:'енот отвечает',fRun:'Сайт ведёт команда Raccoon TEFL',ansH:'Спрашивайте!',ansP:'Выберите вопрос слева — я выскочу из коробки с ответом.',ansPm:'Выберите вопрос выше — я выскочу из коробки с ответом.',
+faqTag:'енот отвечает',fPriv:'Конфиденциальность',fRun:'Сайт ведёт команда Raccoon TEFL',ansH:'Спрашивайте!',ansP:'Выберите вопрос слева — я выскочу из коробки с ответом.',ansPm:'Выберите вопрос выше — я выскочу из коробки с ответом.',
 steps:[['Заявка','Напишите еноту — он ответит в течение рабочего дня.'],['Бесплатная консультация','Енот подскажет курс под вашу цель и бюджет.'],['Договор','Официальный договор — всё на бумаге.'],['Оплата','Курс оплачиваете полностью, а работу енота — по предоплате 50%. Денежки в лапки — и енот уже в деле!'],['Курс','Учитесь на платформе школы или доверьте курс еноту.'],['Сертификат','Электронный сертификат от енота — за 3–14 дней в зависимости от курса или сразу, как пройдёте курс сами. Бумажную копию можно отправить в любую страну — по условиям выбранной школы.']],
 faq:[
 ['Что советует енот?','Мой выбор — TEFL Level 5 от The TEFL Academy: 168 часов, регулируется Ofqual (выдаёт Qualifi), программа одобрена DEAC. Не так мало, как 120 часов, и не так долго, как самые длинные курсы, а по уровню равен CELTA.'],
@@ -502,12 +501,12 @@ function isRude(s){let t=s.toLowerCase().replace(/ё/g,'е').replace(/[0@4]/g,m=
  const glue=x=>x.replace(/(?:[a-zа-я][^a-zа-я]+){2,}[a-zа-я](?![a-zа-я])/g,m=>m.replace(/[^a-zа-я]/g,''));
  return [t,cyr].some(x=>RUDE_WORD.test(x)||RUDE_WORD.test(glue(x)));}
 const fmsg=document.getElementById('fmsg'),mcount=document.getElementById('mcount'),ferr=document.getElementById('ferr');
-fmsg.addEventListener('input',()=>{mcount.textContent=fmsg.value.length+'/100';ferr.textContent='';});
+fmsg.addEventListener('input',()=>{mcount.textContent=fmsg.value.length+'/300';ferr.textContent='';});
 document.getElementById('lead').onsubmit=e=>{e.preventDefault();const f=e.target;
 if(f.elements['website'].value)return; /* bot trap: real people never see this field */
-const n=f.elements['name'].value.trim(),c=f.elements['contact'].value.trim(),m=fmsg.value.trim().slice(0,100);
-if(isRude(n+' '+c+' '+m)){ferr.textContent=T[L].ferr;return;}ferr.textContent='';
-const msg=T[L].waMsg(n,c,T[L][plan.value==='self'?'optSelf':'optRac'],m);
+const m=fmsg.value.trim().slice(0,300);if(!m){fmsg.focus();return;}
+if(isRude(m)){ferr.textContent=T[L].ferr;return;}ferr.textContent='';
+const msg=T[L].waMsg(T[L][plan.value==='self'?'optSelf':'optRac'],m);
 /* Telegram cannot pre-fill a message to a username, so the message is copied and shown for pasting */
 const url=`https://t.me/${TG}`,copy=()=>navigator.clipboard&&navigator.clipboard.writeText(msg).catch(()=>{});
 /* no automatic new tab (phones and pop-up blockers stop it): the person taps "Open Telegram" themself */
@@ -643,6 +642,7 @@ fetch('prices.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(
 function setLang(l){L=l;const t=T[l];document.documentElement.lang=l;document.title=t.title;
 document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t[el.dataset.i]);
 document.querySelectorAll('[data-h]').forEach(el=>el.innerHTML=t[el.dataset.h]);
+document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=t[el.dataset.ph]);
 tg.setAttribute('aria-label',t.toggle);rte.setAttribute('aria-label',t.routeAria);
 pg.querySelectorAll('.hit').forEach((g,i)=>g.setAttribute('aria-label',`${t.step} ${i+1}: ${t.steps[i][0]}`));
 closeStep();buildFaq();buildMobileSteps();layRoute();othP.value='';buildCalc();
