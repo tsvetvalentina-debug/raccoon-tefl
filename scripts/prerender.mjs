@@ -31,8 +31,8 @@ const block = (id, inner) => {
   html = html.replace(re, `$1<!--pre-->${inner}<!--/pre-->`);
 };
 block('qs', en.faq.map(([q], i) => `<button class="q">${i === 0 ? `<mark>${q}</mark>` : q}<span>+</span></button>`).join(''));
-block('ans', `<h4>${en.ansH}</h4><div>${en.ansP}</div>`);
-block('msteps', en.steps.map(([h, p], i, all) => `<li><div><h4>${h}${i === all.length - 1 ? '!' : ''}</h4><p>${p}</p></div></li>`).join(''));
+block('ans', `<h3>${en.ansH}</h3><div>${en.ansP}</div>`);
+block('msteps', en.steps.map(([h, p], i, all) => `<li><div><h3>${h}${i === all.length - 1 ? '!' : ''}</h3><p>${p}</p></div></li>`).join(''));
 
 // 4. JSON-LD
 const URL0 = 'https://raccoontefl.com/';
