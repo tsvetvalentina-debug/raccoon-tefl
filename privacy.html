@@ -87,5 +87,6 @@ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.d
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 let s='en';try{s=localStorage.getItem('raccoonTeflLang')||'en'}catch(e){}setLang(s==='ru'?'ru':'en');
 </script>
+<!-- Cloudflare Web Analytics (no cookies) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "57e9ae84db00412491bfac7b5f070c24"}'></script>
 </body>
 </html>
