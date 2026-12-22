@@ -31,7 +31,7 @@ body{margin:0;background:var(--page);color:var(--ink);font-family:Onest,system-u
 header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(250,250,248,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transform:translateZ(0)}
 body{padding-top:64px}
 .nav{max-width:1280px;margin:0 auto;padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:15px;text-decoration:none;color:var(--ink)}
+.logo{display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:15px;text-decoration:none;color:var(--ink);min-height:40px}
 .lang{display:flex;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:#fff}
 .lang button{border:none;background:none;padding:10px 16px;min-height:40px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;color:var(--ink)}
 .lang button+button{border-left:1.5px solid var(--ink)}
@@ -127,7 +127,7 @@ textarea:focus{outline:2px solid var(--ac);outline-offset:1px}
 /* typography: balanced headlines, no single word left alone on the last line */
 h1,.opt h3,.ktitle{text-wrap:balance}
 .hero p,.opt .b div,.bub div,.ans div,.msteps p,.knote,.say{text-wrap:pretty}
-.knote a{white-space:nowrap}
+.knote a{white-space:nowrap}.knote a,.kmnote a{color:inherit}
 /* price calculator */
 .kc{display:grid;grid-template-columns:1.1fr 1fr;flex:1}
 .kl{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:22px 20px;border-right:1px solid var(--line)}
@@ -163,7 +163,7 @@ h1,.opt h3,.ktitle{text-wrap:balance}
 .ktw{padding:20px 20px 22px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
 .ktiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto repeat(3,1fr) 0;column-gap:16px;row-gap:0}
 /* subgrid: header, intro line and each course row line up across the three cards */
-.ktier{border:1.5px solid var(--ink);background:#fff;display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:10px;padding-bottom:4px;align-content:start;min-width:0}
+.ktier{border:1.5px solid var(--ink);background:#fff;display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:10px;padding-bottom:14px;align-content:start;min-width:0}
 .ktier.top{box-shadow:4px 4px 0 var(--ac)}
 .ktier .kth{padding:12px 14px;border-bottom:1px solid var(--line)}
 .ktier .kth h3{margin:2px 0 6px;font-size:18px;font-weight:600;line-height:1.25}
@@ -270,6 +270,7 @@ footer a{color:var(--ink);display:inline-block;padding:6px 0;margin:-6px 0}
 @media (prefers-reduced-motion:reduce){.paw,.stamp,.cert,.zz,.breathe,.read,.page,.tassel{animation:none}.paw,.zz{opacity:1}}
 @media (max-width:900px){.wrap{grid-template-columns:1fr;padding:20px 16px 24px}.span2,.span3{grid-column:auto}.guide{grid-row:auto}.faq,.who{grid-template-columns:1fr}.faq{height:auto}.qs{max-height:360px}#optYou{border-left:none;border-top:1px solid var(--line)}.nav{padding:0 16px}h1{font-size:clamp(25px,7.6vw,34px);overflow-wrap:normal;hyphens:manual;-webkit-hyphens:manual}h1 .hl{white-space:nowrap}.hero .b{padding:22px 18px 24px}#rpane{display:none}.msteps{display:block}.kc{grid-template-columns:1fr}.kl{border-right:none;border-bottom:1px solid var(--line);padding:18px 20px}.kr{padding:66px 16px 34px}.kpeek{right:-8px}.kpaper{padding:16px 16px 14px}.ktot b{font-size:26px;margin-left:auto}.koth{grid-template-columns:1fr}.ktw{padding:18px 16px 20px}.ktiers{grid-template-columns:1fr;grid-template-rows:none;row-gap:16px}.ktier{display:flex;flex-direction:column;gap:10px}.ktier>.kchip{min-height:72px}.faq .p{border-left:none;border-top:1px solid var(--line)}}
 @media (max-width:340px){h1 .hl{white-space:normal}}
+@media (min-width:901px){h1 .hl{white-space:nowrap}}
 /* tablet held upright (700-900 px): layout B - headline full width, Ask Raccoon with raccoon left + form right,
    raccoons side by side, paw route, calculator and FAQ in two columns */
 @media (min-width:700px) and (max-width:900px){
@@ -281,8 +282,9 @@ footer a{color:var(--ink);display:inline-block;padding:6px 0;margin:-6px 0}
  #rpane{display:flex}.msteps{display:none}
  .kc{grid-template-columns:1.1fr 1fr}.kl{border-bottom:none;border-right:1px solid var(--line);padding:22px 20px}.kr{padding:66px 20px 30px}.kpeek{right:-30px}
  .ktw{padding:20px}.ktiers{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ktiers{grid-template-rows:auto auto repeat(3,1fr) 0;row-gap:0}.ktier{display:grid;gap:0;row-gap:10px}.ktier .kth{padding:10px 11px}.ktier>p{padding:2px 11px 0}.ktier>.kchip{margin:0 11px;padding:9px 10px;font-size:14px}
- .faq{grid-template-columns:1.1fr 1fr;height:460px}.qs{max-height:none}.faq .p{border-top:none;border-left:1px solid var(--line)}.boxr{width:200px}
+ .faq{grid-template-columns:1.1fr 1fr;height:520px}.qs{max-height:none}.faq .p{border-top:none;border-left:1px solid var(--line)}.boxr{width:180px}
 }
+@media (min-width:901px) and (max-width:1099px){.faq{height:510px}.boxr{width:200px;height:auto}}
 /* phones: headline, who takes the course, route, calculator, then the contact form, FAQ */
 @media (max-width:699px){.hero{order:1}#who{order:2}#route{order:3}#calc{order:4}.guide{order:5}#faq{order:6}}
 /* phones: 'who takes the course' shows only the chosen option (studying raccoon by default); the switch shows the other one */
@@ -482,7 +484,7 @@ function peekOnce(){const ps=[...document.querySelectorAll('#forest .peek')];if(
  p.addEventListener('animationend',()=>p.classList.remove('go'),{once:true});p.classList.add('go');}
 (function loop(first){setTimeout(()=>{peekOnce();loop(false);},first?5000+Math.random()*10000:15000+Math.random()*30000);})(true);})();
 /* typography: keep short words (prepositions, conjunctions, numbers) on the same line as the next word, and never start a line with a dash */
-const nb=x=>typeof x!=='string'?x:x.replace(/(?<=^|[\s(«"])([A-Za-zА-Яа-яЁё]{1,2}|\d+(?:[–-]\d+)?|\$\d+)\s+(?=[^\s<])/g,'$1 ').replace(/\s+([—–])\s/g,' $1 ').replace(/(\d)([–-])(\d)/g,'$1⁠$2⁠$3').replace(/ ([^\s<>]{1,14}(?:<\/[a-z]+>)?)$/,(m,w,o,str)=>((str.match(/\s/g)||[]).length>=3?' ':' ')+w).replace(/(^|[\s(«])([A-Za-zА-Яа-яЁё]{1,4}|\d{1,4})-(?=[A-Za-zА-Яа-яЁё])/g,'$1$2-⁠');
+const nb=x=>typeof x!=='string'?x:x.replace(/(?<=^|[\s(«"])([A-Za-zА-Яа-яЁё]{1,2}|\d+(?:[–-]\d+)?|\$\d+)\s+(?=[^\s<])/g,'$1 ').replace(/\s+([—–])\s/g,' $1 ').replace(/(\d)([–-])(\d)/g,'$1⁠$2⁠$3').replace(/ ([^\s<>]{1,14}(?:<\/[a-z]+>)?)$/,(m,w,o,str)=>((str.match(/\s/g)||[]).length>=3?' ':' ')+w).replace(/(^|[\s(«])([A-Za-zА-Яа-яЁё]{1,4}|\d{1,4})-(?=[A-Za-zА-Яа-яЁё])/g,'$1$2-⁠').replace(/Level\s(\d)\s/g,'Level\u00a0$1 ');
 const nbAll=o=>{for(const k in o){if(k==='kLoc')continue;const v=o[k];if(typeof v==='string')o[k]=nb(v);else if(v&&typeof v==='object')nbAll(v);}};nbAll(T);
 let L='en';
 
@@ -629,7 +631,7 @@ document.querySelectorAll('#kwho button,#kwho2 button').forEach(b=>b.classList.t
 const oth=kSel==='oth';
 if(oth)kq.innerHTML='';else{const s=kSchOf(kSel),x=t.kSch[s],rg=kRegOf(kSel);kq.innerHTML=`<h3>${x.n} <span class="ktag${rg?' reg':''}">${rg?t.kReg:t.kPriv}</span>${kPaws(KC[kSel].s)}</h3><p>${x.q}</p>`;}
 const p=oth?parseFloat(othP.value):kPrice(kSel),ok=p>0&&isFinite(p),fee=oth?OFEE[oH]:kFee(KC[kSel].h);
-const name=oth?(self?t.kNames.oth:`${t.kNames.oth} · ${oH} ${t.kH}`):`${t.kNames[kSel]} · ${KC[kSel].h} ${t.kH}<br>${t.kSch[kSchOf(kSel)].n}`;
+const name=oth?(self?t.kNames.oth:`${t.kNames.oth} · ${oH} ${t.kH}`):`${t.kNames[kSel]} · ${KC[kSel].h} ${t.kH}<br>${t.kSch[kSchOf(kSel)].n}`;
 /* "another course": the visitor types the price in the page currency */
 const cp=oth?(isRub()?up100(p*KUP()):Math.round(p*KUP())):fromUsd(p*KUP()),extra=self?0:fromUsd(fee),total=cp+extra;
 const d=new Date((PR.updated||'2026-12-21')+'T12:00:00').toLocaleDateString(t.kLoc,{day:'numeric',month:'short',year:'numeric'});
