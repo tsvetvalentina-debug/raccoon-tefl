@@ -60,6 +60,10 @@ footer{max-width:880px;margin:0 auto;padding:4px 24px 28px;font-family:'JetBrain
 </main>
 <footer>© 2026 raccoon tefl</footer>
 <script>
+/* typography: keep short words on the same line as the next word, never start a line with a dash */
+(function(){const w=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){let t=n.data,p;
+do{p=t;t=t.replace(/(?<=^|[\s\u00a0(«“])([A-Za-zА-Яа-яЁё]{1,2}|[Tt]he|[Aa]nd|[Ff]or|not|[Ии]ли|[Дд]ля|[Пп]од|[Пп]ри|[Пп]ро|[Бб]ез)[ \n]+(?=\S)/g,'$1\u00a0')}while(t!==p);
+t=t.replace(/ ([—–/]) ?/g,(m,d)=>'\u00a0'+d+(d==='/'?'\u00a0':' '));if(t!==n.data)n.data=t}})();
 function setLang(l){document.documentElement.lang=l;document.title=l==='ru'?'Страница не найдена — Raccoon TEFL':'Page not found — Raccoon TEFL';
 document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));try{localStorage.setItem('raccoonTeflLang',l)}catch(e){}}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));

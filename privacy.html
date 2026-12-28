@@ -30,6 +30,7 @@ a{color:var(--ink)}
 .back{display:inline-flex;margin-top:22px;border:1.5px solid var(--ink);padding:10px 16px;font-family:'JetBrains Mono',monospace;font-size:13px;box-shadow:3px 3px 0 var(--ink);background:#fff;text-decoration:none}
 footer{max-width:880px;margin:0 auto;padding:4px 24px 28px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mut)}
 @media (max-width:600px){.nav,main,footer{padding-left:16px;padding-right:16px}.b{padding:4px 18px 22px}h1{font-size:28px}}
+p{text-wrap:pretty}h1,h2{text-wrap:balance}
 [data-l]{display:none}html[lang=en] [data-l=en],html[lang=ru] [data-l=ru]{display:block}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -73,7 +74,7 @@ footer{max-width:880px;margin:0 auto;padding:4px 24px 28px;font-family:'JetBrain
 <p>Мы видим то, что показывает Telegram (ваше имя в Telegram и ваше сообщение), и используем это только чтобы ответить и помочь с курсом. Мы никогда не продаём эти данные. Чтобы удалить переписку, просто напишите <a href="https://t.me/raccoon_tefl" target="_blank" rel="noopener">@raccoon_tefl</a>.</p>
 <h2>Хостинг и счётчик посещений</h2>
 <p>Сайт размещён на Cloudflare Pages, который, как любой хостинг, хранит короткие технические журналы для безопасности.</p>
-<p>Мы считаем посещения с помощью Cloudflare Web Analytics: сколько людей зашло, из какой страны и какие страницы они открыли. Он не использует cookies и не определяет, кто вы.</p>
+<p>Мы считаем посещения с помощью Cloudflare Web Analytics: сколько людей зашло, из какой страны и какие страницы они открыли. Счётчик не использует cookies и не определяет, кто вы.</p>
 <a class="back" href="./">← Вернуться на Raccoon TEFL</a>
 </div>
 </div>
@@ -82,6 +83,10 @@ footer{max-width:880px;margin:0 auto;padding:4px 24px 28px;font-family:'JetBrain
 </main>
 <footer>© 2026 raccoon tefl</footer>
 <script>
+/* typography: keep short words on the same line as the next word, never start a line with a dash */
+(function(){const w=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){let t=n.data,p;
+do{p=t;t=t.replace(/(?<=^|[\s\u00a0(«“])([A-Za-zА-Яа-яЁё]{1,2}|[Tt]he|[Aa]nd|[Ff]or|not|[Ии]ли|[Дд]ля|[Пп]од|[Пп]ри|[Пп]ро|[Бб]ез)[ \n]+(?=\S)/g,'$1\u00a0')}while(t!==p);
+t=t.replace(/ ([—–/]) ?/g,(m,d)=>'\u00a0'+d+(d==='/'?'\u00a0':' '));if(t!==n.data)n.data=t}})();
 function setLang(l){document.documentElement.lang=l;document.title=l==='ru'?'Конфиденциальность — Raccoon TEFL':'Privacy — Raccoon TEFL';
 document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));try{localStorage.setItem('raccoonTeflLang',l)}catch(e){}}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));

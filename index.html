@@ -484,7 +484,7 @@ function peekOnce(){const ps=[...document.querySelectorAll('#forest .peek')];if(
  p.addEventListener('animationend',()=>p.classList.remove('go'),{once:true});p.classList.add('go');}
 (function loop(first){setTimeout(()=>{peekOnce();loop(false);},first?5000+Math.random()*10000:15000+Math.random()*30000);})(true);})();
 /* typography: keep short words (prepositions, conjunctions, numbers) on the same line as the next word, and never start a line with a dash */
-const nb=x=>typeof x!=='string'?x:x.replace(/(?<=^|[\s(«"])([A-Za-zА-Яа-яЁё]{1,2}|\d+(?:[–-]\d+)?|\$\d+)\s+(?=[^\s<])/g,'$1 ').replace(/\s+([—–])\s/g,' $1 ').replace(/(\d)([–-])(\d)/g,'$1⁠$2⁠$3').replace(/ ([^\s<>]{1,14}(?:<\/[a-z]+>)?)$/,(m,w,o,str)=>((str.match(/\s/g)||[]).length>=3?' ':' ')+w).replace(/(^|[\s(«])([A-Za-zА-Яа-яЁё]{1,4}|\d{1,4})-(?=[A-Za-zА-Яа-яЁё])/g,'$1$2-⁠').replace(/Level\s(\d)\s/g,'Level\u00a0$1 ');
+const nb=x=>typeof x!=='string'?x:x.replace(/(?<=^|[\s(«">])([A-Za-zА-Яа-яЁё]{1,2}|[Tt]he|[Aa]nd|[Ff]or|[Ии]ли|[Дд]ля|[Пп]од|[Пп]ри|[Пп]ро|[Бб]ез|\d+(?:[–-]\d+)?|\$\d+)\s+(?=[^\s<])/g,'$1 ').replace(/\s+([—–])\s/g,' $1 ').replace(/(\d)([–-])(\d)/g,'$1⁠$2⁠$3').replace(/ ([^\s<>]{1,14}(?:<\/[a-z]+>)?)$/,(m,w,o,str)=>((str.match(/\s/g)||[]).length>=3?' ':' ')+w).replace(/(^|[\s(«])([A-Za-zА-Яа-яЁё]{1,4}|\d{1,4})-(?=[A-Za-zА-Яа-яЁё])/g,'$1$2-⁠').replace(/Level\s(\d)\s/g,'Level\u00a0$1 ');
 const nbAll=o=>{for(const k in o){if(k==='kLoc')continue;const v=o[k];if(typeof v==='string')o[k]=nb(v);else if(v&&typeof v==='object')nbAll(v);}};nbAll(T);
 let L='en';
 
