@@ -67,6 +67,7 @@ t=t.replace(/ ([—–/]) ?/g,(m,d)=>'\u00a0'+d+(d==='/'?'\u00a0':' '));if(t!==n
 function setLang(l){document.documentElement.lang=l;document.title=l==='ru'?'Страница не найдена — Raccoon TEFL':'Page not found — Raccoon TEFL';
 document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));try{localStorage.setItem('raccoonTeflLang',l)}catch(e){}}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+document.querySelector('footer').textContent='© '+new Date().getFullYear()+' raccoon tefl';
 let s='en';try{s=localStorage.getItem('raccoonTeflLang')||'en'}catch(e){}setLang(s==='ru'?'ru':'en');
 </script>
 </body>

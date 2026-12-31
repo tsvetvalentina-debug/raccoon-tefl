@@ -44,7 +44,7 @@ p{text-wrap:pretty}h1,h2{text-wrap:balance}
 <section class="c">
 
 <div data-l="en">
-<div class="t"><span>privacy</span><span>updated 21 Dec 2026</span></div>
+<div class="t"><span>privacy</span><span>updated 31 Dec 2026</span></div>
 <div class="b">
 <h1>Raccoon keeps <span class="hl">nothing about you</span></h1>
 <p class="lead">Short and honest.</p>
@@ -56,13 +56,13 @@ p{text-wrap:pretty}h1,h2{text-wrap:balance}
 <p>We see what Telegram shows us (your Telegram name and what you write) and use it only to answer you and help with your course. We never sell it. To delete our chat, just ask <a href="https://t.me/raccoon_tefl" target="_blank" rel="noopener">@raccoon_tefl</a>.</p>
 <h2>Hosting and visit counts</h2>
 <p>The website is hosted by Cloudflare Pages, which keeps short technical logs for security, like any website host.</p>
-<p>We count visits with Cloudflare Web Analytics: how many people came, from which country and which pages they opened. It uses no cookies and does not identify you.</p>
+<p>We count visits with Cloudflare Web Analytics: how many visits there were, from which countries, and which pages were opened. It uses no cookies and does not identify you.</p>
 <a class="back" href="./">← Back to Raccoon TEFL</a>
 </div>
 </div>
 
 <div data-l="ru">
-<div class="t"><span>конфиденциальность</span><span>обновлено 21.12.2026</span></div>
+<div class="t"><span>конфиденциальность</span><span>обновлено 31.12.2026</span></div>
 <div class="b">
 <h1>Енот ничего <span class="hl">о&nbsp;вас не&nbsp;хранит</span></h1>
 <p class="lead">Коротко и честно.</p>
@@ -71,10 +71,10 @@ p{text-wrap:pretty}h1,h2{text-wrap:balance}
 <h2>Без cookies и рекламы</h2>
 <p>Мы не используем cookies и рекламу и не следим за вами на других сайтах. Браузер только запоминает выбранный язык (EN / RU) на вашем устройстве. Шрифты хранятся на этом сайте, а не загружаются с Google.</p>
 <h2>Когда вы пишете нам в Telegram</h2>
-<p>Мы видим то, что показывает Telegram (ваше имя в Telegram и ваше сообщение), и используем это только чтобы ответить и помочь с курсом. Мы никогда не продаём эти данные. Чтобы удалить переписку, просто напишите <a href="https://t.me/raccoon_tefl" target="_blank" rel="noopener">@raccoon_tefl</a>.</p>
+<p>Мы видим то, что показывает Telegram (ваше имя в Telegram и ваше сообщение), и используем это только для ответа и помощи с курсом. Мы никогда не продаём эти данные. Чтобы удалить переписку, просто напишите <a href="https://t.me/raccoon_tefl" target="_blank" rel="noopener">@raccoon_tefl</a>.</p>
 <h2>Хостинг и счётчик посещений</h2>
 <p>Сайт размещён на Cloudflare Pages, который, как любой хостинг, хранит короткие технические журналы для безопасности.</p>
-<p>Мы считаем посещения с помощью Cloudflare Web Analytics: сколько людей зашло, из какой страны и какие страницы они открыли. Счётчик не использует cookies и не определяет, кто вы.</p>
+<p>Мы считаем посещения с помощью Cloudflare Web Analytics: сколько было посещений, из каких стран и какие страницы открывали. Счётчик не использует cookies и не определяет, кто вы.</p>
 <a class="back" href="./">← Вернуться на Raccoon TEFL</a>
 </div>
 </div>
@@ -90,6 +90,7 @@ t=t.replace(/ ([—–/]) ?/g,(m,d)=>'\u00a0'+d+(d==='/'?'\u00a0':' '));if(t!==n
 function setLang(l){document.documentElement.lang=l;document.title=l==='ru'?'Конфиденциальность — Raccoon TEFL':'Privacy — Raccoon TEFL';
 document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));try{localStorage.setItem('raccoonTeflLang',l)}catch(e){}}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+document.querySelector('footer').textContent='© '+new Date().getFullYear()+' raccoon tefl';
 let s='en';try{s=localStorage.getItem('raccoonTeflLang')||'en'}catch(e){}setLang(s==='ru'?'ru':'en');
 </script>
 <!-- Cloudflare Web Analytics (no cookies) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "57e9ae84db00412491bfac7b5f070c24"}'></script>
